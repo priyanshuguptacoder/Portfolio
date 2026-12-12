@@ -1,21 +1,21 @@
 export const PORTFOLIO_STATS = {
   total: {
-    problemsSolved: 1500,
+    problemsSolved: 1600,
   },
   leetcode: {
-    problemsSolved: 800,
+    problemsSolved: 850,
     rating: 1982,
     tier: "Knight",
     topPercentage: "3.50%",
   },
   codeforces: {
-    problemsSolved: 460,
-    rating: 1485,
+    problemsSolved: 500,
+    rating: 1510,
     tier: "Specialist",
   },
   codechef: {
-    rating: 1645,
-    stars: "3-Star",
+    rating: 1687,
+    stars: "⭐️⭐️⭐️",
   },
   atcoder: {
     rating: 886,
@@ -23,8 +23,8 @@ export const PORTFOLIO_STATS = {
     tierTextColor: "#22c55e",
   },
   consistency: {
-    streak: 280,
-    activeDays: 185,
+    streak: 320,
+    activeDays: 325,
   },
   education: {
     cgpa: 8.16,

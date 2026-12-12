@@ -502,8 +502,8 @@ const Hero = () => {
                     <a href="https://codechef.com/users/priyanshu9696" className="inline-flex items-center justify-center w-full gap-2 px-6 py-4 rounded-xl bg-white/5 hover:bg-orange-500/10 text-white font-bold text-sm border border-white/10 hover:border-orange-500/40 transition-all group" data-cursor="view">
                       View CodeChef Profile <ExternalLink size={16} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform text-orange-400" />
                     </a>
-                    <a href="https://atcoder.jp/users/priyanshuguptacoder" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center w-full gap-2 px-6 py-4 rounded-xl bg-white/5 hover:bg-green-500/10 text-white font-bold text-sm border border-white/10 hover:border-green-500/40 transition-all group" data-cursor="view">
-                      View AtCoder Profile <ExternalLink size={16} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform text-green-400" />
+                    <a href="https://github.com/priyanshuguptacoder/DSA-CP-Code/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center w-full gap-2 px-6 py-4 rounded-xl bg-white/5 hover:bg-violet-500/10 text-white font-bold text-sm border border-white/10 hover:border-violet-500/40 transition-all group" data-cursor="view">
+                      View DSA-CP Code <ExternalLink size={16} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform text-violet-400" />
                     </a>
                   </div>
                 </div>

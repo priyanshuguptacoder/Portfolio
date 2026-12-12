@@ -443,7 +443,7 @@ const Hero = () => {
                 <div className="relative z-10 flex-1 flex flex-col">
                   <h3 className="text-2xl font-black text-white mb-2">
                     Competitive Programming<br />
-                    <span className="text-lg text-white/60">(Codeforces, CodeChef)</span>
+                    <span className="text-lg text-white/60">(Codeforces, CodeChef, AtCoder)</span>
                   </h3>
                   <p className="text-sm text-white/50 mb-8 leading-relaxed font-light">
                     Focusing on improving speed, implementation, and contest performance under pressure.
@@ -466,16 +466,31 @@ const Hero = () => {
                     </PrimaryStatCard>
                   </div>
 
-                  <div className="secondary-stat-box p-5 mb-8 flex-1">
-                    <p className="text-[10px] font-mono text-white/50 uppercase tracking-widest mb-4 font-semibold">CodeChef</p>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      <div>
-                        <p className="text-[10px] font-mono text-white/40 uppercase tracking-widest mb-1">Stars</p>
-                        <p className="text-lg font-bold text-white/80">{PORTFOLIO_STATS.codechef.stars}</p>
+                  <div className="grid sm:grid-cols-2 gap-4 mb-8 flex-1">
+                    <div className="secondary-stat-box p-5">
+                      <p className="text-[10px] font-mono text-white/50 uppercase tracking-widest mb-4 font-semibold">CodeChef</p>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                          <p className="text-[10px] font-mono text-white/40 uppercase tracking-widest mb-1">Stars</p>
+                          <p className="text-lg font-bold text-white/80">{PORTFOLIO_STATS.codechef.stars}</p>
+                        </div>
+                        <div>
+                          <p className="text-[10px] font-mono text-white/40 uppercase tracking-widest mb-1">Rating</p>
+                          <p className="text-lg font-bold text-white/80"><CountUp end={PORTFOLIO_STATS.codechef.rating} /><span className="text-blue-400 ">+</span></p>
+                        </div>
                       </div>
-                      <div>
-                        <p className="text-[10px] font-mono text-white/40 uppercase tracking-widest mb-1">Rating</p>
-                        <p className="text-lg font-bold text-white/80"><CountUp end={PORTFOLIO_STATS.codechef.rating} /><span className="text-blue-400 ">+</span></p>
+                    </div>
+                    <div className="secondary-stat-box p-5">
+                      <p className="text-[10px] font-mono text-white/50 uppercase tracking-widest mb-4 font-semibold">AtCoder</p>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                          <p className="text-[10px] font-mono text-white/40 uppercase tracking-widest mb-1">Rank</p>
+                          <p className="text-lg font-bold text-white/80">{PORTFOLIO_STATS.atcoder.tier} Coder</p>
+                        </div>
+                        <div>
+                          <p className="text-[10px] font-mono text-white/40 uppercase tracking-widest mb-1">Rating</p>
+                          <p className="text-lg font-bold text-white/80"><CountUp end={PORTFOLIO_STATS.atcoder.rating} /><span className="text-blue-400 ">+</span></p>
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -486,6 +501,9 @@ const Hero = () => {
                     </a>
                     <a href="https://codechef.com/users/priyanshu9696" className="inline-flex items-center justify-center w-full gap-2 px-6 py-4 rounded-xl bg-white/5 hover:bg-orange-500/10 text-white font-bold text-sm border border-white/10 hover:border-orange-500/40 transition-all group" data-cursor="view">
                       View CodeChef Profile <ExternalLink size={16} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform text-orange-400" />
+                    </a>
+                    <a href="https://atcoder.jp/users/priyanshuguptacoder" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center w-full gap-2 px-6 py-4 rounded-xl bg-white/5 hover:bg-green-500/10 text-white font-bold text-sm border border-white/10 hover:border-green-500/40 transition-all group" data-cursor="view">
+                      View AtCoder Profile <ExternalLink size={16} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform text-green-400" />
                     </a>
                   </div>
                 </div>

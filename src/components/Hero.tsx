@@ -420,14 +420,33 @@ const Hero = () => {
                     </PrimaryStatCard>
                   </div>
 
-                  {/* TOPIC CHIPS */}
-                  <div className="mb-8 p-5 secondary-stat-box flex-1">
-                    <h4 className="text-xs font-black text-blue-400 uppercase tracking-widest mb-4 flex items-center gap-2"><Zap size={14} /> Strong Topic Coverage</h4>
-                    <div className="flex flex-wrap gap-2">
-                      {["Arrays", "Trees", "Graphs", "Linked List", "Stacks & Queues", "Binary Search", "Sliding Window", "Dynamic Programming"].map((t) => (
-                        <span key={t} className="text-[11px] px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-white/60 transition-all duration-300 hover:-translate-y-1 hover:bg-white/10 hover:text-white cursor-default">{t}</span>
-                      ))}
+                  {/* PROBLEM-SOLVING FOCUS */}
+                  <div className="mb-8 p-5 secondary-stat-box flex-1 flex flex-col">
+                    <div>
+                      <h4 className="text-xs font-black text-blue-400 uppercase tracking-widest mb-2 flex items-center gap-2">
+                        <Zap size={14} /> DSA & Problem-Solving
+                      </h4>
+                      <p className="text-xs text-white/50 leading-relaxed mb-5">
+                        Building efficient solutions through strong fundamentals, clear reasoning, and careful implementation.
+                      </p>
+                      <div className="grid sm:grid-cols-3 gap-3">
+                        <div className="rounded-xl bg-white/[0.04] border border-white/[0.06] p-3">
+                          <p className="text-xs font-bold text-white/85 mb-1">Pattern Recognition</p>
+                          <p className="text-[10px] leading-relaxed text-white/40">Identify the right approach faster.</p>
+                        </div>
+                        <div className="rounded-xl bg-white/[0.04] border border-white/[0.06] p-3">
+                          <p className="text-xs font-bold text-white/85 mb-1">Optimization</p>
+                          <p className="text-[10px] leading-relaxed text-white/40">Improve time and space complexity.</p>
+                        </div>
+                        <div className="rounded-xl bg-white/[0.04] border border-white/[0.06] p-3">
+                          <p className="text-xs font-bold text-white/85 mb-1">Implementation</p>
+                          <p className="text-[10px] leading-relaxed text-white/40">Handle edge cases with clean code.</p>
+                        </div>
+                      </div>
                     </div>
+                    <p className="mt-auto pt-5 text-[10px] font-mono uppercase tracking-widest text-white/35">
+                      Interview Preparation <span className="text-cyan-400/60 mx-2">•</span> Competitive Programming
+                    </p>
                   </div>
                 </div>
 
@@ -479,6 +498,9 @@ const Hero = () => {
                           <p className="text-lg font-bold text-white/80"><CountUp end={PORTFOLIO_STATS.codechef.rating} /><span className="text-blue-400 ">+</span></p>
                         </div>
                       </div>
+                      <p className="mt-4 pt-3 border-t border-white/10 text-[10px] font-mono uppercase tracking-widest text-white/40">
+                        DSA Practice <span className="text-orange-400/70 mx-1">•</span> Contest Problem Solving
+                      </p>
                     </div>
                     <div className="secondary-stat-box p-5">
                       <p className="text-[10px] font-mono text-white/50 uppercase tracking-widest mb-4 font-semibold">AtCoder</p>

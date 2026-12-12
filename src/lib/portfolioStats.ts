@@ -20,6 +20,7 @@ export const PORTFOLIO_STATS = {
   atcoder: {
     rating: 886,
     tier: "Green",
+    tierTextColor: "#22c55e",
   },
   consistency: {
     streak: 280,

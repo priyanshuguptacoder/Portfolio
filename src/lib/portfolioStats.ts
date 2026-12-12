@@ -17,6 +17,10 @@ export const PORTFOLIO_STATS = {
     rating: 1645,
     stars: "3-Star",
   },
+  atcoder: {
+    rating: 886,
+    tier: "Green",
+  },
   consistency: {
     streak: 280,
     activeDays: 185,
@@ -32,6 +36,7 @@ export const STATS_LABELS = {
   leetcodeRating: `LeetCode Rating ${PORTFOLIO_STATS.leetcode.rating}+`,
   codeforcesRating: `Codeforces Rating ${PORTFOLIO_STATS.codeforces.rating}+`,
   codechefRating: `CodeChef Rating ${PORTFOLIO_STATS.codechef.rating}+`,
+  atcoderRating: `AtCoder Rating ${PORTFOLIO_STATS.atcoder.rating}+`,
   codingStreak: `${PORTFOLIO_STATS.consistency.streak}+ Day Coding Streak`,
 };
 
@@ -40,6 +45,7 @@ export const PROFILE_INFO = {
   leetcode: `${PORTFOLIO_STATS.leetcode.problemsSolved}+ solved · Rating ${PORTFOLIO_STATS.leetcode.rating} · ${PORTFOLIO_STATS.leetcode.tier}`,
   codeforces: `${PORTFOLIO_STATS.codeforces.problemsSolved}+ solved · Rating ${PORTFOLIO_STATS.codeforces.rating} · ${PORTFOLIO_STATS.codeforces.tier}`,
   codechef: `${PORTFOLIO_STATS.codechef.stars} · Rating ${PORTFOLIO_STATS.codechef.rating}`,
+  atcoder: `${PORTFOLIO_STATS.atcoder.tier} Coder · Rating ${PORTFOLIO_STATS.atcoder.rating}`,
 };
 
 export const CURRENT_STATS_SUMMARY = [
@@ -47,4 +53,5 @@ export const CURRENT_STATS_SUMMARY = [
   `LeetCode: ${PORTFOLIO_STATS.leetcode.problemsSolved}+ solved · Rating ${PORTFOLIO_STATS.leetcode.rating} · ${PORTFOLIO_STATS.leetcode.tier}`,
   `Codeforces: ${PORTFOLIO_STATS.codeforces.problemsSolved}+ solved · Rating ${PORTFOLIO_STATS.codeforces.rating} · ${PORTFOLIO_STATS.codeforces.tier}`,
   `CodeChef: ${PORTFOLIO_STATS.codechef.stars} · Rating ${PORTFOLIO_STATS.codechef.rating}`,
+  `AtCoder: ${PORTFOLIO_STATS.atcoder.tier} Coder · Rating ${PORTFOLIO_STATS.atcoder.rating}`,
 ];

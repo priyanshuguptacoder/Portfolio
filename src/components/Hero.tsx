@@ -449,20 +449,20 @@ const Hero = () => {
                     Focusing on improving speed, implementation, and contest performance under pressure.
                   </p>
                   
-                  <div className="grid grid-cols-2 gap-4 mb-8">
-                    {/* Stat Card 3: 325+ */}
-                    <PrimaryStatCard>
-                      <p className="text-[10px] font-mono text-white/50 uppercase tracking-widest mb-3 font-semibold">Solved</p>
-                      <span className="stat-number text-5xl font-black text-white"><CountUp end={PORTFOLIO_STATS.codeforces.problemsSolved} /><span className="text-blue-400 ">+</span></span>
-                    </PrimaryStatCard>
-                    
-                    {/* Stat Card 4: 1460+ */}
-                    <PrimaryStatCard>
-                      <p className="text-[10px] font-mono text-white/50 uppercase tracking-widest mb-1 font-semibold">Codeforces Rating</p>
-                      <span className="stat-number text-3xl font-black text-white mb-4 block"><CountUp end={PORTFOLIO_STATS.codeforces.rating} /><span className="text-blue-400 ">+</span></span>
-                      
-                      <p className="text-[10px] font-mono text-white/50 uppercase tracking-widest mb-1 font-semibold">Rank</p>
-                      <p className="text-sm font-bold text-white/80">{PORTFOLIO_STATS.codeforces.tier}</p>
+                  <div className="mb-8">
+                    <PrimaryStatCard className="!p-8">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 sm:gap-10 items-center">
+                        <div>
+                          <p className="text-[10px] font-mono text-white/50 uppercase tracking-widest mb-3 font-semibold">Solved</p>
+                          <span className="stat-number text-5xl font-black text-white"><CountUp end={PORTFOLIO_STATS.codeforces.problemsSolved} /><span className="text-blue-400 ">+</span></span>
+                        </div>
+                        <div className="border-t border-white/10 pt-6 sm:border-t-0 sm:pt-0 sm:border-l sm:pl-8">
+                          <p className="text-[10px] font-mono text-white/50 uppercase tracking-widest mb-1 font-semibold">Codeforces Rating</p>
+                          <span className="stat-number text-3xl font-black text-white mb-4 block"><CountUp end={PORTFOLIO_STATS.codeforces.rating} /><span className="text-blue-400 ">+</span></span>
+                          <p className="text-[10px] font-mono text-white/50 uppercase tracking-widest mb-1 font-semibold">Rank</p>
+                          <p className="text-sm font-bold text-white/80">{PORTFOLIO_STATS.codeforces.tier}</p>
+                        </div>
+                      </div>
                     </PrimaryStatCard>
                   </div>
 
@@ -485,7 +485,7 @@ const Hero = () => {
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
                           <p className="text-[10px] font-mono text-white/40 uppercase tracking-widest mb-1">Rank</p>
-                          <p className="text-lg font-bold text-white/80">{PORTFOLIO_STATS.atcoder.tier} Coder</p>
+                          <p className="text-lg font-bold" style={{ color: PORTFOLIO_STATS.atcoder.tierTextColor }}>{PORTFOLIO_STATS.atcoder.tier} Coder</p>
                         </div>
                         <div>
                           <p className="text-[10px] font-mono text-white/40 uppercase tracking-widest mb-1">Rating</p>
@@ -502,8 +502,8 @@ const Hero = () => {
                     <a href="https://codechef.com/users/priyanshu9696" className="inline-flex items-center justify-center w-full gap-2 px-6 py-4 rounded-xl bg-white/5 hover:bg-orange-500/10 text-white font-bold text-sm border border-white/10 hover:border-orange-500/40 transition-all group" data-cursor="view">
                       View CodeChef Profile <ExternalLink size={16} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform text-orange-400" />
                     </a>
-                    <a href="https://github.com/priyanshuguptacoder/DSA-CP-Code/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center w-full gap-2 px-6 py-4 rounded-xl bg-white/5 hover:bg-violet-500/10 text-white font-bold text-sm border border-white/10 hover:border-violet-500/40 transition-all group" data-cursor="view">
-                      View DSA-CP Code <ExternalLink size={16} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform text-violet-400" />
+                    <a href="https://atcoder.jp/users/TheAlgoEdge" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center w-full gap-2 px-6 py-4 rounded-xl bg-white/5 hover:bg-green-500/10 text-white font-bold text-sm border border-white/10 hover:border-green-500/40 transition-all group" data-cursor="view">
+                      View AtCoder Profile <ExternalLink size={16} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform text-green-400" />
                     </a>
                   </div>
                 </div>

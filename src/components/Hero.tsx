@@ -11,6 +11,7 @@ const socialLinks = [
   { label: "Codeforces", href: "https://codeforces.com/profile/invisiblemanfromheart" },
   { label: "CodeChef", href: "https://www.codechef.com/users/invisibleman01" },
   { label: "AtCoder", href: "https://atcoder.jp/users/priyanshu_01" },
+  { label: "Codolio", href: "https://codolio.com/profile/priyanshuguptacoder" },
 ];
 
 const headlineLines = [

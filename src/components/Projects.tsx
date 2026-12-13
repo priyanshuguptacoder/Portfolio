@@ -127,7 +127,7 @@ const projects: ProjectItem[] = [
     image: cptrackerImg,
     imageWebp: cptrackerWebp,
     imageWidth: 1024,
-    imageHeight: 761,
+    imageHeight: 768,
     imageAlt: "Competitive Programming Analytics Platform live interface",
     imageNote: "Live deployment dashboard · competativeprogrammingtrackerpriyanshu.vercel.app",
   },
@@ -187,9 +187,9 @@ const ProjectShowcaseRow = ({
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`Open ${project.name} live deployment`}
-          className="group block overflow-hidden rounded-xl border border-[rgba(245,245,240,0.12)] bg-[#181A1F]"
+          className="group block overflow-hidden rounded-2xl border border-[rgba(40,34,23,0.10)] bg-[#FFFEFA] p-2.5 sm:p-3 shadow-[0_10px_32px_rgba(40,34,23,0.05)] hover:border-[rgba(40,34,23,0.18)] transition-colors duration-300"
         >
-          <div className="aspect-[16/10] w-full overflow-hidden bg-[#101114]">
+          <div className="w-full overflow-hidden rounded-lg border border-[rgba(40,34,23,0.08)] bg-[#FFFFFF]">
             <picture>
               <source srcSet={project.imageWebp} type="image/webp" />
               <img
@@ -199,15 +199,15 @@ const ProjectShowcaseRow = ({
                 height={project.imageHeight}
                 loading="lazy"
                 decoding="async"
-                className="h-full w-full object-cover object-top transition-transform duration-300 ease-out group-hover:scale-[1.02]"
+                className="block w-full h-auto transition-transform duration-300 ease-out group-hover:scale-[1.02]"
               />
             </picture>
           </div>
-          <div className="flex items-center justify-between border-t border-[rgba(245,245,240,0.08)] px-4 py-2.5 font-mono text-[11px] text-[#9CA3AF]">
+          <div className="flex items-center justify-between px-2 pt-3 pb-1 font-mono text-xs text-[#68645D]">
             <span className="truncate">{project.imageNote}</span>
-            <span className="inline-flex items-center gap-1 shrink-0 text-[#F5F5F0] group-hover:text-[#60A5FA] transition-colors">
+            <span className="inline-flex items-center gap-1 shrink-0 font-medium text-[#1D1C19] group-hover:text-[#2457E6] transition-colors">
               Live
-              <ExternalLink className="h-3 w-3" aria-hidden="true" />
+              <ExternalLink className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
             </span>
           </div>
         </a>
@@ -227,24 +227,24 @@ const ProjectShowcaseRow = ({
             whileInView={{ opacity: 1 }}
             viewport={VIEWPORT_ONCE}
             transition={{ duration: 0.45, delay: 0.1 }}
-            className="font-semibold text-[#60A5FA]"
+            className="font-semibold text-[#2457E6]"
           >
             {project.number}
           </motion.span>
-          <span aria-hidden="true" className="text-[#9CA3AF]">
+          <span aria-hidden="true" className="text-[#68645D]/60">
             /
           </span>
-          <span className="text-[#9CA3AF]">{project.category}</span>
+          <span className="text-[#68645D] font-medium">{project.category}</span>
         </div>
 
         <h3
-          className="font-display font-bold tracking-[-0.025em] text-[#F5F5F0] leading-[1.1]"
+          className="font-display font-bold tracking-[-0.025em] text-[#1D1C19] leading-[1.1]"
           style={{ fontSize: "clamp(1.85rem, 3vw, 2.75rem)" }}
         >
           {project.name}
         </h3>
 
-        <p className="text-base md:text-[17px] leading-relaxed text-[#9CA3AF]">
+        <p className="text-base md:text-[17px] leading-relaxed text-[#68645D]">
           {project.summary}
         </p>
 
@@ -260,7 +260,7 @@ const ProjectShowcaseRow = ({
             <motion.span
               key={t}
               variants={prefersReducedMotion ? undefined : fadeUpItem}
-              className="rounded border border-[rgba(245,245,240,0.12)] bg-[#181A1F] px-2.5 py-1 font-mono text-xs text-[#F5F5F0]"
+              className="rounded-md border border-[rgba(40,34,23,0.10)] bg-[#FFFFFF] px-2.5 py-1 font-mono text-xs text-[#1D1C19] hover:border-[#2457E6]/50 hover:text-[#2457E6] transition-colors duration-200"
             >
               {t}
             </motion.span>
@@ -273,7 +273,7 @@ const ProjectShowcaseRow = ({
             href={project.live}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex items-center gap-2 rounded-md bg-[#2457E6] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#1D4ED8] active:scale-[0.98] transition-all duration-200"
+            className="group inline-flex items-center gap-2 rounded-md bg-[#2457E6] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#1D4ED8] active:scale-[0.98] transition-all duration-200 shadow-sm"
           >
             Live Demo
             <ExternalLink
@@ -286,7 +286,7 @@ const ProjectShowcaseRow = ({
             href={project.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-md border border-[rgba(245,245,240,0.18)] bg-[#181A1F] px-4 py-2.5 text-sm font-medium text-[#F5F5F0] hover:border-[#60A5FA] hover:text-[#60A5FA] active:scale-[0.98] transition-all duration-200"
+            className="inline-flex items-center gap-2 rounded-md border border-[rgba(40,34,23,0.10)] bg-[#FFFFFF] px-4 py-2.5 text-sm font-medium text-[#1D1C19] hover:border-[#2457E6] hover:text-[#2457E6] active:scale-[0.98] transition-all duration-200"
           >
             <Github className="h-4 w-4" aria-hidden="true" />
             GitHub
@@ -296,7 +296,7 @@ const ProjectShowcaseRow = ({
             type="button"
             onClick={() => setExpanded((prev) => !prev)}
             aria-expanded={expanded}
-            className="inline-flex items-center gap-1.5 rounded-md px-3 py-2 font-mono text-xs text-[#9CA3AF] hover:text-[#F5F5F0] transition-colors"
+            className="inline-flex items-center gap-1.5 rounded-md border border-transparent bg-transparent px-3 py-2 font-mono text-xs font-medium text-[#1D1C19] hover:bg-[#FFFFFF] hover:text-[#2457E6] transition-colors duration-200"
           >
             <span>{expanded ? "Hide Details" : "Engineering Details"}</span>
             <ChevronDown
@@ -318,34 +318,34 @@ const ProjectShowcaseRow = ({
               transition={{ duration: 0.28, ease: EDITORIAL_EASE }}
               className="overflow-hidden"
             >
-              <div className="mt-3 space-y-4 rounded-xl border border-[rgba(245,245,240,0.10)] bg-[#181A1F] p-5 text-sm">
+              <div className="mt-3 space-y-4 rounded-xl border border-[rgba(40,34,23,0.10)] bg-[#FFFFFF] p-5 md:p-6 text-sm shadow-[0_8px_24px_rgba(40,34,23,0.04)]">
                 <div>
-                  <h4 className="font-mono text-xs font-semibold text-[#60A5FA] mb-1">
+                  <h4 className="font-mono text-xs font-semibold text-[#2457E6] mb-1">
                     Problem
                   </h4>
-                  <p className="text-[#9CA3AF] leading-relaxed">{project.problem}</p>
+                  <p className="text-[#68645D] leading-relaxed">{project.problem}</p>
                 </div>
                 <div>
-                  <h4 className="font-mono text-xs font-semibold text-[#60A5FA] mb-1">
+                  <h4 className="font-mono text-xs font-semibold text-[#2457E6] mb-1">
                     Solution &amp; Architecture
                   </h4>
-                  <p className="text-[#9CA3AF] leading-relaxed">{project.solution}</p>
+                  <p className="text-[#68645D] leading-relaxed">{project.solution}</p>
                 </div>
                 <div>
-                  <h4 className="font-mono text-xs font-semibold text-[#60A5FA] mb-1">
+                  <h4 className="font-mono text-xs font-semibold text-[#2457E6] mb-1">
                     Key Engineering Decision
                   </h4>
-                  <p className="text-[#F5F5F0]/90 leading-relaxed">{project.decision}</p>
+                  <p className="text-[#1D1C19] leading-relaxed">{project.decision}</p>
                 </div>
                 <div>
-                  <h4 className="font-mono text-xs font-semibold text-[#60A5FA] mb-1.5">
+                  <h4 className="font-mono text-xs font-semibold text-[#2457E6] mb-1.5">
                     Main Features
                   </h4>
-                  <ul className="space-y-1.5 text-[#9CA3AF]">
+                  <ul className="space-y-1.5 text-[#68645D]">
                     {project.features.map((f) => (
                       <li key={f} className="flex items-start gap-2">
                         <span
-                          className="mt-2 h-1 w-1 rounded-full bg-[#60A5FA] shrink-0"
+                          className="mt-2 h-1.5 w-1.5 rounded-full bg-[#2457E6] shrink-0"
                           aria-hidden="true"
                         />
                         <span>{f}</span>
@@ -369,33 +369,33 @@ const Projects = () => {
     <section
       id="projects"
       aria-label="Selected Engineering Projects"
-      className="border-b border-[rgba(245,245,240,0.10)] bg-[#101114] text-[#F5F5F0]"
+      className="border-b border-[rgba(40,34,23,0.10)] bg-[#FAF7F0] text-[#1D1C19]"
     >
       <div className="mx-auto max-w-[1280px] px-6 md:px-10 py-20 md:py-28">
         <motion.div
           initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={VIEWPORT_ONCE}
-          transition={{ duration: 0.55, ease: EDITORIAL_EASE }}
-          className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between pb-12 border-b border-[rgba(245,245,240,0.12)]"
+          transition={{ duration: 0.6, ease: EDITORIAL_EASE }}
+          className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between pb-12 border-b border-[rgba(40,34,23,0.10)]"
         >
           <div>
-            <p className="font-mono text-xs md:text-[13px] font-medium text-[#60A5FA]">
+            <p className="font-mono text-xs md:text-[13px] font-medium text-[#2457E6]">
               02 / Selected Work
             </p>
             <h2
-              className="mt-2 font-display font-bold tracking-[-0.03em] text-[#F5F5F0] leading-[1.08]"
-              style={{ fontSize: "clamp(2.25rem, 3.8vw, 3.25rem)" }}
+              className="mt-2 font-display font-bold tracking-[-0.03em] text-[#1D1C19] leading-[1.06]"
+              style={{ fontSize: "clamp(2.35rem, 4vw, 3.375rem)" }}
             >
               Engineering Projects
             </h2>
           </div>
-          <p className="max-w-[46ch] text-base text-[#9CA3AF] leading-relaxed">
-            Production web applications built end-to-end—click any showcase to launch the live app or expand engineering decisions.
+          <p className="max-w-[46ch] text-base text-[#68645D] leading-relaxed">
+            Full-stack applications built end-to-end—launch any live deployment or expand engineering decisions.
           </p>
         </motion.div>
 
-        <div className="divide-y divide-[rgba(245,245,240,0.10)]">
+        <div className="divide-y divide-[rgba(40,34,23,0.10)]">
           {projects.map((project, index) => (
             <ProjectShowcaseRow key={project.name} project={project} index={index} />
           ))}

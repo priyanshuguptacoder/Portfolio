@@ -11,7 +11,7 @@ const WritingPreview = () => {
   return (
     <section
       id="writing"
-      className="border-b border-[rgba(18,20,23,0.10)] bg-[#E8E5DD]"
+      className="border-b border-[rgba(40,34,23,0.10)] bg-[#F7F3E8]"
     >
       <div className="mx-auto max-w-[1280px] px-6 md:px-10 py-20 md:py-28">
         <motion.div

@@ -16,36 +16,56 @@ const Contact = () => {
   return (
     <section
       id="contact"
-      className="border-b border-[rgba(245,245,240,0.10)] bg-[#101114] text-[#F5F5F0]"
+      className="relative border-b border-[rgba(40,34,23,0.10)] bg-[#FCF9F2] text-[#1D1C19]"
     >
       <div className="mx-auto max-w-[1280px] px-6 md:px-10 py-20 md:py-28">
-        <motion.div
-          initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={VIEWPORT_ONCE}
-          transition={{ duration: 0.55, ease: EDITORIAL_EASE }}
-          className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16 items-start"
-        >
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16 items-start">
+          {/* Left column: Heading, copy, and primary CTAs */}
           <div className="lg:col-span-6 space-y-5">
-            <p className="font-mono text-xs md:text-[13px] font-medium text-[#60A5FA]">
-              06 / Contact
-            </p>
-            <h2
-              className="font-display font-bold tracking-[-0.03em] text-[#F5F5F0] leading-[1.08]"
-              style={{ fontSize: "clamp(2.25rem, 3.8vw, 3.25rem)" }}
+            <motion.div
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={VIEWPORT_ONCE}
+              transition={{ duration: 0.55, ease: EDITORIAL_EASE }}
+              className="space-y-4"
             >
-              Get in Touch
-            </h2>
-            <p className="max-w-[52ch] text-base md:text-lg leading-relaxed text-[#9CA3AF]">
+              <p className="font-mono text-xs md:text-[13px] font-medium text-[#2457E6]">
+                06 / Contact
+              </p>
+              <h2
+                className="font-display font-bold tracking-[-0.03em] text-[#1D1C19] leading-[1.04]"
+                style={{ fontSize: "clamp(2.5rem, 4.5vw, 3.75rem)" }}
+              >
+                Get in Touch
+              </h2>
+            </motion.div>
+
+            <motion.p
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={VIEWPORT_ONCE}
+              transition={{ duration: 0.5, delay: 0.08, ease: EDITORIAL_EASE }}
+              className="max-w-[52ch] text-base md:text-lg leading-relaxed text-[#68645D]"
+            >
               Open to software engineering internships, full-stack projects, open-source collaboration, and technical conversations.
-            </p>
-            <div className="pt-2 flex flex-wrap items-center gap-3">
+            </motion.p>
+
+            <motion.div
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={VIEWPORT_ONCE}
+              transition={{ duration: 0.45, delay: 0.14, ease: EDITORIAL_EASE }}
+              className="pt-2 flex flex-wrap items-center gap-3"
+            >
               <a
                 href="mailto:priyanshuguptanitian9696@gmail.com"
                 onClick={() => trackContactClick("email")}
-                className="inline-flex items-center gap-2 rounded-md bg-[#2457E6] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#1D4ED8] active:scale-[0.98] transition-all duration-200"
+                className="group inline-flex items-center gap-2 rounded-md bg-[#2457E6] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#1D4ED8] active:scale-[0.98] transition-all duration-200 shadow-sm"
               >
-                <Mail className="h-4 w-4" aria-hidden="true" />
+                <Mail
+                  className="h-4 w-4 transition-transform duration-200 group-hover:-translate-y-0.5"
+                  aria-hidden="true"
+                />
                 Send Email
               </a>
               <a
@@ -53,9 +73,12 @@ const Contact = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackContactClick("linkedin")}
-                className="inline-flex items-center gap-2 rounded-md border border-[rgba(245,245,240,0.18)] bg-[#181A1F] px-4 py-2.5 text-sm font-medium text-[#F5F5F0] hover:border-[#60A5FA] hover:text-[#60A5FA] transition-colors"
+                className="group inline-flex items-center gap-2 rounded-md border border-[rgba(40,34,23,0.10)] bg-[#FFFFFF] px-4 py-2.5 text-sm font-medium text-[#1D1C19] hover:border-[#2457E6] hover:text-[#2457E6] active:scale-[0.98] transition-all duration-200"
               >
-                <Linkedin className="h-4 w-4" aria-hidden="true" />
+                <Linkedin
+                  className="h-4 w-4 transition-transform duration-200 group-hover:-translate-y-0.5"
+                  aria-hidden="true"
+                />
                 LinkedIn
               </a>
               <a
@@ -63,50 +86,72 @@ const Contact = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackContactClick("github")}
-                className="inline-flex items-center gap-2 rounded-md border border-[rgba(245,245,240,0.18)] bg-[#181A1F] px-4 py-2.5 text-sm font-medium text-[#F5F5F0] hover:border-[#60A5FA] hover:text-[#60A5FA] transition-colors"
+                className="group inline-flex items-center gap-2 rounded-md border border-[rgba(40,34,23,0.10)] bg-[#FFFFFF] px-4 py-2.5 text-sm font-medium text-[#1D1C19] hover:border-[#2457E6] hover:text-[#2457E6] active:scale-[0.98] transition-all duration-200"
               >
-                <Github className="h-4 w-4" aria-hidden="true" />
+                <Github
+                  className="h-4 w-4 transition-transform duration-200 group-hover:-translate-y-0.5"
+                  aria-hidden="true"
+                />
                 GitHub
               </a>
-            </div>
+            </motion.div>
           </div>
 
-          <div className="lg:col-span-6 rounded-xl border border-[rgba(245,245,240,0.12)] bg-[#181A1F] p-6 md:p-7 space-y-5">
+          {/* Right column: Warm ivory contact card */}
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={VIEWPORT_ONCE}
+            transition={{ duration: 0.55, delay: 0.12, ease: EDITORIAL_EASE }}
+            className="lg:col-span-6 w-full rounded-2xl border border-[rgba(40,34,23,0.10)] bg-[#FFFFFF] p-6 md:p-8 space-y-6 shadow-[0_10px_32px_rgba(40,34,23,0.05)]"
+          >
             <div>
-              <p className="font-mono text-xs text-[#9CA3AF]">Direct Email</p>
+              <p className="font-mono text-xs text-[#68645D]">Direct Email</p>
               <a
                 href="mailto:priyanshuguptanitian9696@gmail.com"
                 onClick={() => trackContactClick("email_copy_link")}
-                className="mt-1.5 inline-block font-mono text-sm font-medium text-[#F5F5F0] hover:text-[#60A5FA] transition-colors break-all"
+                className="mt-1.5 inline-block font-mono text-sm md:text-[15px] font-medium text-[#1D1C19] hover:text-[#2457E6] underline decoration-[rgba(40,34,23,0.2)] underline-offset-4 hover:decoration-[#2457E6] transition-colors break-all"
               >
                 priyanshuguptanitian9696@gmail.com
               </a>
             </div>
 
-            <div className="border-t border-[rgba(245,245,240,0.10)] pt-5">
-              <p className="font-mono text-xs text-[#9CA3AF] mb-3">
+            <div className="border-t border-[rgba(40,34,23,0.10)] pt-5">
+              <p className="font-mono text-xs text-[#68645D] mb-3.5">
                 Competitive Programming Profiles
               </p>
-              <div className="grid grid-cols-2 gap-2.5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {codingProfiles.map((profile) => (
                   <a
                     key={profile.label}
                     href={profile.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group inline-flex items-center justify-between rounded-md border border-[rgba(245,245,240,0.12)] bg-[#101114] px-3.5 py-2.5 font-mono text-xs font-medium text-[#F5F5F0] hover:border-[#60A5FA] hover:text-[#60A5FA] transition-colors"
+                    className="group inline-flex items-center justify-between rounded-lg border border-[rgba(40,34,23,0.10)] bg-[#FAF9F5] px-4 py-3 font-mono text-xs font-medium text-[#1D1C19] hover:border-[#2457E6]/50 hover:bg-white hover:text-[#2457E6] transition-colors duration-200"
                   >
                     <span>{profile.label}</span>
                     <ArrowUpRight
-                      className="h-3.5 w-3.5 text-[#9CA3AF] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#60A5FA]"
+                      className="h-3.5 w-3.5 text-[#68645D] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#2457E6]"
                       aria-hidden="true"
                     />
                   </a>
                 ))}
+                <a
+                  href="https://codolio.com/profile/priyanshuguptacoder"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="sm:col-span-2 group inline-flex items-center justify-between rounded-lg border border-[rgba(40,34,23,0.10)] bg-[#FAF9F5] px-4 py-3 font-mono text-xs font-medium text-[#1D1C19] hover:border-[#2457E6]/50 hover:bg-white hover:text-[#2457E6] transition-colors duration-200"
+                >
+                  <span>Codolio · Unified Coding Profile</span>
+                  <ArrowUpRight
+                    className="h-3.5 w-3.5 text-[#68645D] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#2457E6]"
+                    aria-hidden="true"
+                  />
+                </a>
               </div>
             </div>
-          </div>
-        </motion.div>
+          </motion.div>
+        </div>
       </div>
     </section>
   );

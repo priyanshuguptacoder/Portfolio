@@ -81,9 +81,15 @@ const CompetitiveProgramming = () => {
           </div>
 
           <div className="lg:col-span-5 flex lg:justify-end">
-            <p className="font-mono text-xs text-[#525760] border border-[rgba(18,20,23,0.10)] bg-[#FAF9F5] rounded-lg px-4 py-2.5">
-              Recorded metrics across competitive coding platforms
-            </p>
+            <a
+              href="https://codolio.com/profile/priyanshuguptacoder"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex items-center gap-2 font-mono text-xs text-[#1D1C19] border border-[rgba(40,34,23,0.12)] bg-[#FAF9F5] rounded-lg px-4 py-2.5 hover:border-[#2457E6] hover:text-[#2457E6] transition-colors"
+            >
+              <span>Codolio · Unified CP Profile</span>
+              <ArrowUpRight className="h-3.5 w-3.5 text-[#68645D] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#2457E6]" aria-hidden="true" />
+            </a>
           </div>
         </motion.div>
 

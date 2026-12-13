@@ -35,7 +35,7 @@ const Skills = () => {
   return (
     <section
       id="skills"
-      className="border-b border-[rgba(18,20,23,0.10)] bg-[#FFFFFF]"
+      className="border-b border-[rgba(40,34,23,0.10)] bg-[#FAF9F5]"
     >
       <div className="mx-auto max-w-[1280px] px-6 md:px-10 py-20 md:py-28">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
@@ -80,7 +80,7 @@ const Skills = () => {
                   {group.items.map((skill) => (
                     <span
                       key={skill}
-                      className="rounded-md border border-[rgba(18,20,23,0.12)] bg-[#FAF9F5] px-3 py-1.5 font-mono text-xs font-medium text-[#121417]"
+                      className="rounded-md border border-[rgba(40,34,23,0.10)] bg-[#FFFFFF] px-3 py-1.5 font-mono text-xs font-medium text-[#1D1C19]"
                     >
                       {skill}
                     </span>

@@ -6,19 +6,24 @@
 
 @layer base {
   :root {
-    --bg-light: #FAF9F5;
+    --bg-primary: #FAF9F5;
     --bg-white: #FFFFFF;
-    --bg-stone: #E8E5DD;
-    --bg-dark: #101114;
-    --bg-dark-elevated: #181A1F;
-    --ink-dark: #121417;
-    --ink-light: #F5F5F0;
-    --ink-muted: #525760;
-    --ink-muted-dark: #9CA3AF;
+    --bg-projects: #FAF7F0;
+    --bg-stone: #EFEBE1;
+    --bg-contact: #FCF9F2;
+    --bg-footer: #F5F1E8;
+    --card-bg: #FFFEFA;
+    --ink-primary: #1D1C19;
+    --ink-secondary: #68645D;
     --accent: #2457E6;
     --accent-hover: #1D4ED8;
-    --border-light: rgba(18, 20, 23, 0.10);
-    --border-dark: rgba(245, 245, 240, 0.12);
+    --border-warm: rgba(40, 34, 23, 0.10);
+    --shadow-warm: 0 12px 40px rgba(50, 43, 29, 0.06);
+
+    --bg-light: #FAF9F5;
+    --ink-dark: #1D1C19;
+    --ink-muted: #68645D;
+    --border-light: rgba(40, 34, 23, 0.12);
 
     --background: 45 29% 97%;
     --foreground: 216 13% 8%;

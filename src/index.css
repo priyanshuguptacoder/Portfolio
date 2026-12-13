@@ -6,16 +6,19 @@
 
 @layer base {
   :root {
-    --bg: #FAF9F5;
-    --surface: #FFFFFF;
-    --surface-2: #F2F0EA;
-    --text: #121417;
-    --text-muted: #525760;
-    --accent: #1D4ED8;
-    --accent-hover: #1E40AF;
-    --accent-soft: rgba(29, 78, 216, 0.08);
-    --border-subtle: rgba(18, 20, 23, 0.10);
-    --border-strong: rgba(18, 20, 23, 0.18);
+    --bg-light: #FAF9F5;
+    --bg-white: #FFFFFF;
+    --bg-stone: #E8E5DD;
+    --bg-dark: #101114;
+    --bg-dark-elevated: #181A1F;
+    --ink-dark: #121417;
+    --ink-light: #F5F5F0;
+    --ink-muted: #525760;
+    --ink-muted-dark: #9CA3AF;
+    --accent: #2457E6;
+    --accent-hover: #1D4ED8;
+    --border-light: rgba(18, 20, 23, 0.10);
+    --border-dark: rgba(245, 245, 240, 0.12);
 
     --background: 45 29% 97%;
     --foreground: 216 13% 8%;
@@ -23,19 +26,19 @@
     --card-foreground: 216 13% 8%;
     --popover: 0 0% 100%;
     --popover-foreground: 216 13% 8%;
-    --primary: 224 76% 48%;
+    --primary: 224 80% 52%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 45 20% 93%;
+    --secondary: 44 21% 89%;
     --secondary-foreground: 216 13% 8%;
-    --muted: 45 20% 93%;
+    --muted: 44 21% 89%;
     --muted-foreground: 218 8% 35%;
-    --accent-hsl: 224 76% 48%;
+    --accent-hsl: 224 80% 52%;
     --accent-foreground: 0 0% 100%;
     --destructive: 0 72% 48%;
     --destructive-foreground: 0 0% 100%;
     --border: 216 13% 88%;
     --input: 216 13% 88%;
-    --ring: 224 76% 48%;
+    --ring: 224 80% 52%;
     --radius: 0.625rem;
   }
 
@@ -49,8 +52,8 @@
   }
 
   body {
-    background-color: var(--bg);
-    color: var(--text);
+    background-color: var(--bg-light);
+    color: var(--ink-dark);
     font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -58,7 +61,7 @@
   }
 
   ::selection {
-    background-color: rgba(29, 78, 216, 0.16);
+    background-color: rgba(36, 87, 230, 0.18);
     color: #121417;
   }
 

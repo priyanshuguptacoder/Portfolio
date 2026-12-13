@@ -1,4 +1,17 @@
-import { ExternalLink, Github, CheckCircle2, Sparkles, Activity, ShieldCheck } from "lucide-react";
+import { useState } from "react";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { ExternalLink, Github, ChevronDown } from "lucide-react";
+import vingoImg from "@/assets/projects/vingo.png";
+import prepmindImg from "@/assets/projects/prepmind.png";
+import cptrackerImg from "@/assets/projects/cptracker.jpg";
+import hostelImg from "@/assets/projects/hostel.jpg";
+import {
+  EDITORIAL_EASE,
+  VIEWPORT_ONCE,
+  maskReveal,
+  staggerContainer,
+  fadeUpItem,
+} from "@/lib/animations";
 
 interface ProjectItem {
   number: string;
@@ -7,12 +20,14 @@ interface ProjectItem {
   summary: string;
   problem: string;
   solution: string;
-  features: string[];
   decision: string;
+  features: string[];
   tech: string[];
   github: string;
   live: string;
-  mockup: "vingo" | "examnotes" | "cptracker" | "hostel";
+  image: string;
+  imageAlt: string;
+  imageNote: string;
 }
 
 const projects: ProjectItem[] = [
@@ -21,19 +36,19 @@ const projects: ProjectItem[] = [
     name: "Vingo",
     category: "Food Delivery Platform",
     summary:
-      "Full-stack food ordering and delivery platform with live order tracking, restaurant menus, online payments, and media uploads.",
+      "Full-stack food ordering and delivery platform connecting customers, restaurants, and delivery updates in real time.",
     problem:
-      "Coordinating orders across customers, restaurants, and delivery updates requires low-latency status synchronization and reliable checkout verification.",
+      "Coordinating multi-role workflows across customers, restaurant menus, and live delivery status requires reliable state synchronization and checkout verification.",
     solution:
-      "Built an event-driven Express + Socket.IO backend paired with a Redux Toolkit storefront, Razorpay payment verification, and Cloudinary media storage.",
+      "Engineered a Socket.IO-backed Node/Express server paired with Redux Toolkit storefront state, Razorpay checkout, and Cloudinary media storage.",
+    decision:
+      "Persisted order transitions in MongoDB prior to emitting room-scoped Socket.IO events so clients recover accurately after disconnects.",
     features: [
       "Customer menu browsing, cart management, and checkout",
       "Real-time order lifecycle updates via Socket.IO",
-      "Online payment integration with Razorpay",
-      "Role-based auth and Cloudinary image handling",
+      "Razorpay payment verification",
+      "Role-based auth & Cloudinary image management",
     ],
-    decision:
-      "Modeled order status transitions centrally in MongoDB before broadcasting room-scoped Socket.IO events so clients stay consistent after reloads.",
     tech: [
       "React",
       "Node.js",
@@ -46,352 +61,319 @@ const projects: ProjectItem[] = [
     ],
     github: "https://github.com/priyanshuguptacoder/Vingo-Food-Delivery-App",
     live: "https://vingo-food-delivery-app-1.onrender.com/",
-    mockup: "vingo",
+    image: vingoImg,
+    imageAlt: "Vingo Food Delivery live web application interface",
+    imageNote: "Live deployment screenshot · vingo-food-delivery-app-1.onrender.com",
   },
   {
     number: "02",
     name: "ExamNotesAI / PrepMind AI",
     category: "AI-Powered Exam Preparation Platform",
     summary:
-      "Full-stack exam preparation platform helping students generate, search, and organize structured revision notes.",
+      "Smart exam preparation workspace helping students generate, organize, and export structured revision notes.",
     problem:
-      "Students spend too much time condensing scattered lecture notes into structured, testable revision summaries before exams.",
+      "Students spend excessive hours condensing scattered lecture materials into concise, exam-ready revision summaries.",
     solution:
-      "Developed a responsive study interface backed by REST APIs, MongoDB note indexing, and Razorpay integration for premium study resources.",
-    features: [
-      "Structured note generation and topic-level organization",
-      "Fast note search and distraction-free study view",
-      "Razorpay checkout for unlocking study resources",
-      "MongoDB persistence for user notes and collections",
-    ],
+      "Built a responsive study platform backed by Express REST APIs, MongoDB indexing, AI note synthesis, and Razorpay integration.",
     decision:
-      "Decoupled note synthesis APIs from the reading layout so generated study notes render consistently across desktop and mobile viewports.",
+      "Separated note generation workflows from the reading layout so exam notes, charts, and PDF exports remain predictable across viewports.",
+    features: [
+      "AI-powered exam notes & project documentation",
+      "Credit-based generation with Razorpay checkout",
+      "Structured charts, graphs & PDF downloads",
+      "MongoDB user collections and authentication",
+    ],
     tech: ["React", "Node.js", "Express", "MongoDB", "Razorpay", "Tailwind CSS"],
     github: "https://github.com/priyanshuguptacoder/ExamNotesAI",
     live: "https://prepmind-ai-xpzl.onrender.com/",
-    mockup: "examnotes",
+    image: prepmindImg,
+    imageAlt: "PrepMind AI live application interface",
+    imageNote: "Live deployment screenshot · prepmind-ai-xpzl.onrender.com",
   },
   {
     number: "03",
     name: "Competitive Programming Analytics Platform",
     category: "Developer Analytics Tool",
     summary:
-      "Unified coding tracker aggregating competitive programming ratings, problem counts, and daily consistency streaks.",
+      "Personal DSA growth and analytics engine designed to unify competitive programming metrics and coding streaks.",
     problem:
-      "Tracking progress manually across LeetCode, Codeforces, and other platforms makes spotting weak topics and streak gaps difficult.",
+      "Tracking progress manually across competitive judges makes it harder to spot topic gaps and maintain daily streaks.",
     solution:
-      "Built a full-stack analytics dashboard with automated platform syncing, streak computation, and topic-wise progress tracking.",
-    features: [
-      "Cross-platform rating and submission aggregation",
-      "Daily streak and active-day tracking algorithms",
-      "Topic-level breakdown across DSA categories",
-      "Clean dashboard views for historical progress",
-    ],
+      "Developed a full-stack tracking dashboard with backend API synchronization, streak computation, and topic analytics.",
     decision:
-      "Normalized external platform submissions into a single MongoDB schema so streak and topic queries run uniformly across judges.",
+      "Normalized platform submissions into unified MongoDB schemas so streak calculation and progress dashboards stay decoupled from upstream APIs.",
+    features: [
+      "Automated coding platform sync & streak tracking",
+      "Topic-wise DSA analytics & growth metrics",
+      "Light & dark adaptive interface",
+      "RESTful Node/Express data aggregation",
+    ],
     tech: ["React", "Node.js", "Express", "MongoDB"],
     github: "https://github.com/priyanshuguptacoder/LeetCode-Tracker",
     live: "https://competativeprogrammingtrackerpriyanshu.vercel.app/",
-    mockup: "cptracker",
+    image: cptrackerImg,
+    imageAlt: "Competitive Programming Analytics Platform live interface",
+    imageNote: "Live deployment dashboard · competativeprogrammingtrackerpriyanshu.vercel.app",
   },
   {
     number: "04",
     name: "Hostel Management System",
     category: "Campus Operations Application",
     summary:
-      "Role-based hostel administration portal digitizing room allocation, student records, and operational requests.",
+      "Role-based campus hostel portal automating room administration, student records, and authentication workflows.",
     problem:
-      "Manual hostel spreadsheets and paper records create bottlenecks for wardens and students during room allocation and maintenance tracking.",
+      "Manual hostel spreadsheets and paper records create bottlenecks for administrators and students managing room records.",
     solution:
-      "Built a RESTful Node.js and Express system with MongoDB schemas and JWT role-based access control for students and administrators.",
-    features: [
-      "Multi-role JWT authentication (Admin / Student)",
-      "Centralized room allocation and occupancy records",
-      "Request and complaint status tracking",
-      "Structured REST APIs with MongoDB validation",
-    ],
+      "Implemented an Express + MongoDB backend with multi-role JWT and Google OAuth authentication for students and hostel staff.",
     decision:
-      "Enforced role permissions directly at Express middleware boundaries so student and warden endpoints remain strictly isolated.",
+      "Enforced role boundaries at Express middleware layers so administrative actions remain isolated from student endpoints.",
+    features: [
+      "Multi-role JWT & OAuth authentication",
+      "Centralized room allocation & student records",
+      "Structured Express REST APIs",
+      "MongoDB schema modeling",
+    ],
     tech: ["Node.js", "Express", "MongoDB", "JWT"],
     github: "https://github.com/priyanshuguptacoder/hostelpriyanshu",
     live: "https://hostel-management-system-hqg0.onrender.com/",
-    mockup: "hostel",
+    image: hostelImg,
+    imageAlt: "Hostel Management System live application portal",
+    imageNote: "Live deployment screenshot · hostel-management-system-hqg0.onrender.com",
   },
 ];
 
-const ProductMockup = ({ type }: { type: ProjectItem["mockup"] }) => {
-  if (type === "vingo") {
-    return (
-      <div className="rounded-xl border border-[rgba(18,20,23,0.12)] bg-white shadow-[0_12px_32px_-12px_rgba(18,20,23,0.08)] overflow-hidden">
-        <div className="flex items-center justify-between border-b border-[rgba(18,20,23,0.08)] bg-[#F2F0EA] px-4 py-2.5">
-          <div className="flex items-center gap-1.5" aria-hidden="true">
-            <span className="h-2.5 w-2.5 rounded-full bg-[rgba(18,20,23,0.18)]" />
-            <span className="h-2.5 w-2.5 rounded-full bg-[rgba(18,20,23,0.18)]" />
-            <span className="h-2.5 w-2.5 rounded-full bg-[rgba(18,20,23,0.18)]" />
-          </div>
-          <span className="font-mono text-[11px] text-[#525760]">
-            Illustrative UI · Vingo Order Flow
-          </span>
-          <span className="h-2 w-2 rounded-full bg-[#16A34A]" aria-hidden="true" />
-        </div>
-        <div className="p-5 space-y-4">
-          <div className="flex items-center justify-between border-b border-[rgba(18,20,23,0.08)] pb-3">
-            <div>
-              <p className="text-xs font-mono text-[#1D4ED8]">Order #VG-4082</p>
-              <p className="text-sm font-semibold text-[#121417]">Live Kitchen &amp; Dispatch Sync</p>
-            </div>
-            <span className="rounded-full bg-[#ECFDF5] px-2.5 py-0.5 font-mono text-[11px] font-medium text-[#15803D]">
-              Socket.IO Connected
-            </span>
-          </div>
-          <div className="space-y-2.5">
-            {[
-              { step: "Order Confirmed & Paid (Razorpay)", status: "Done", active: true },
-              { step: "Restaurant Preparing Items", status: "Active", active: true },
-              { step: "Out for Delivery", status: "Pending", active: false },
-            ].map((row) => (
-              <div
-                key={row.step}
-                className="flex items-center justify-between rounded-lg border border-[rgba(18,20,23,0.08)] bg-[#FAF9F5] px-3.5 py-2.5 text-xs"
-              >
-                <span className="flex items-center gap-2 font-medium text-[#121417]">
-                  <CheckCircle2
-                    className={`h-3.5 w-3.5 ${row.active ? "text-[#1D4ED8]" : "text-[#9CA3AF]"}`}
-                    aria-hidden="true"
-                  />
-                  {row.step}
-                </span>
-                <span className="font-mono text-[11px] text-[#525760]">{row.status}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  if (type === "examnotes") {
-    return (
-      <div className="rounded-xl border border-[rgba(18,20,23,0.12)] bg-white shadow-[0_12px_32px_-12px_rgba(18,20,23,0.08)] overflow-hidden">
-        <div className="flex items-center justify-between border-b border-[rgba(18,20,23,0.08)] bg-[#F2F0EA] px-4 py-2.5">
-          <div className="flex items-center gap-1.5" aria-hidden="true">
-            <span className="h-2.5 w-2.5 rounded-full bg-[rgba(18,20,23,0.18)]" />
-            <span className="h-2.5 w-2.5 rounded-full bg-[rgba(18,20,23,0.18)]" />
-            <span className="h-2.5 w-2.5 rounded-full bg-[rgba(18,20,23,0.18)]" />
-          </div>
-          <span className="font-mono text-[11px] text-[#525760]">
-            Illustrative UI · PrepMind Study Workspace
-          </span>
-          <Sparkles className="h-3.5 w-3.5 text-[#1D4ED8]" aria-hidden="true" />
-        </div>
-        <div className="p-5 space-y-4">
-          <div className="flex items-center justify-between border-b border-[rgba(18,20,23,0.08)] pb-3">
-            <div>
-              <p className="text-xs font-mono text-[#1D4ED8]">Operating Systems · Unit 03</p>
-              <p className="text-sm font-semibold text-[#121417]">Deadlock Prevention &amp; Banker&apos;s Algorithm</p>
-            </div>
-            <span className="rounded border border-[rgba(18,20,23,0.12)] bg-[#FAF9F5] px-2 py-0.5 font-mono text-[11px] text-[#525760]">
-              Revision Mode
-            </span>
-          </div>
-          <div className="grid grid-cols-2 gap-3 text-xs">
-            <div className="rounded-lg border border-[rgba(18,20,23,0.08)] bg-[#FAF9F5] p-3">
-              <p className="font-mono text-[11px] text-[#525760]">Core Conditions</p>
-              <p className="mt-1 font-medium text-[#121417]">Mutual Exclusion, Hold &amp; Wait, No Preemption, Circular Wait</p>
-            </div>
-            <div className="rounded-lg border border-[rgba(18,20,23,0.08)] bg-[#FAF9F5] p-3">
-              <p className="font-mono text-[11px] text-[#525760]">Quick Practice</p>
-              <p className="mt-1 font-medium text-[#121417]">Safe sequence trace &amp; resource allocation check</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  if (type === "cptracker") {
-    return (
-      <div className="rounded-xl border border-[rgba(18,20,23,0.12)] bg-white shadow-[0_12px_32px_-12px_rgba(18,20,23,0.08)] overflow-hidden">
-        <div className="flex items-center justify-between border-b border-[rgba(18,20,23,0.08)] bg-[#F2F0EA] px-4 py-2.5">
-          <span className="font-mono text-[11px] text-[#525760]">
-            Illustrative UI · CP Tracker Sync
-          </span>
-          <Activity className="h-3.5 w-3.5 text-[#1D4ED8]" aria-hidden="true" />
-        </div>
-        <div className="p-5 grid grid-cols-3 gap-3 text-xs">
-          <div className="rounded-lg border border-[rgba(18,20,23,0.08)] bg-[#FAF9F5] p-3">
-            <p className="font-mono text-[11px] text-[#525760]">Graphs &amp; Trees</p>
-            <p className="mt-1 font-display text-base font-bold text-[#121417]">Tracked</p>
-          </div>
-          <div className="rounded-lg border border-[rgba(18,20,23,0.08)] bg-[#FAF9F5] p-3">
-            <p className="font-mono text-[11px] text-[#525760]">Dynamic Prog.</p>
-            <p className="mt-1 font-display text-base font-bold text-[#121417]">Synced</p>
-          </div>
-          <div className="rounded-lg border border-[rgba(18,20,23,0.08)] bg-[#FAF9F5] p-3">
-            <p className="font-mono text-[11px] text-[#525760]">Daily Streak</p>
-            <p className="mt-1 font-display text-base font-bold text-[#1D4ED8]">Active</p>
-          </div>
-        </div>
-      </div>
-    );
-  }
+const ProjectShowcaseRow = ({
+  project,
+  index,
+}: {
+  project: ProjectItem;
+  index: number;
+}) => {
+  const [expanded, setExpanded] = useState(false);
+  const prefersReducedMotion = useReducedMotion();
+  const isReversed = index % 2 === 1;
 
   return (
-    <div className="rounded-xl border border-[rgba(18,20,23,0.12)] bg-white shadow-[0_12px_32px_-12px_rgba(18,20,23,0.08)] overflow-hidden">
-      <div className="flex items-center justify-between border-b border-[rgba(18,20,23,0.08)] bg-[#F2F0EA] px-4 py-2.5">
-        <span className="font-mono text-[11px] text-[#525760]">
-          Illustrative UI · Hostel Admin Portal
-        </span>
-        <ShieldCheck className="h-3.5 w-3.5 text-[#1D4ED8]" aria-hidden="true" />
-      </div>
-      <div className="p-5 space-y-2.5 text-xs">
-        <div className="flex items-center justify-between rounded-lg border border-[rgba(18,20,23,0.08)] bg-[#FAF9F5] px-3.5 py-2.5">
-          <span className="font-medium text-[#121417]">Room Allocation &amp; Occupancy</span>
-          <span className="font-mono text-[#1D4ED8]">JWT Protected</span>
+    <article className="py-16 md:py-24 first:pt-12 last:pb-0 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14 items-center">
+      {/* Visual column (7 cols on desktop — visually dominant) */}
+      <motion.div
+        variants={prefersReducedMotion ? undefined : maskReveal}
+        initial="hidden"
+        whileInView="visible"
+        viewport={VIEWPORT_ONCE}
+        className={`lg:col-span-7 ${isReversed ? "lg:order-2" : "lg:order-1"}`}
+      >
+        <a
+          href={project.live}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Open ${project.name} live deployment`}
+          className="group block overflow-hidden rounded-xl border border-[rgba(245,245,240,0.12)] bg-[#181A1F]"
+        >
+          <div className="aspect-[16/10] w-full overflow-hidden bg-[#101114]">
+            <img
+              src={project.image}
+              alt={project.imageAlt}
+              loading="lazy"
+              className="h-full w-full object-cover object-top transition-transform duration-300 ease-out group-hover:scale-[1.02]"
+            />
+          </div>
+          <div className="flex items-center justify-between border-t border-[rgba(245,245,240,0.08)] px-4 py-2.5 font-mono text-[11px] text-[#9CA3AF]">
+            <span className="truncate">{project.imageNote}</span>
+            <span className="inline-flex items-center gap-1 shrink-0 text-[#F5F5F0] group-hover:text-[#60A5FA] transition-colors">
+              Live
+              <ExternalLink className="h-3 w-3" aria-hidden="true" />
+            </span>
+          </div>
+        </a>
+      </motion.div>
+
+      {/* Narrative column (5 cols on desktop) */}
+      <motion.div
+        variants={prefersReducedMotion ? undefined : fadeUpItem}
+        initial="hidden"
+        whileInView="visible"
+        viewport={VIEWPORT_ONCE}
+        className={`lg:col-span-5 space-y-5 ${isReversed ? "lg:order-1" : "lg:order-2"}`}
+      >
+        <div className="flex items-center gap-3 font-mono text-xs md:text-[13px]">
+          <motion.span
+            initial={prefersReducedMotion ? false : { opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={VIEWPORT_ONCE}
+            transition={{ duration: 0.45, delay: 0.1 }}
+            className="font-semibold text-[#60A5FA]"
+          >
+            {project.number}
+          </motion.span>
+          <span aria-hidden="true" className="text-[#9CA3AF]">
+            /
+          </span>
+          <span className="text-[#9CA3AF]">{project.category}</span>
         </div>
-        <div className="flex items-center justify-between rounded-lg border border-[rgba(18,20,23,0.08)] bg-[#FAF9F5] px-3.5 py-2.5">
-          <span className="font-medium text-[#121417]">Student &amp; Warden Role Views</span>
-          <span className="font-mono text-[#525760]">Express REST API</span>
+
+        <h3
+          className="font-display font-bold tracking-[-0.025em] text-[#F5F5F0] leading-[1.1]"
+          style={{ fontSize: "clamp(1.85rem, 3vw, 2.75rem)" }}
+        >
+          {project.name}
+        </h3>
+
+        <p className="text-base md:text-[17px] leading-relaxed text-[#9CA3AF]">
+          {project.summary}
+        </p>
+
+        {/* Staggered tech tags */}
+        <motion.div
+          variants={prefersReducedMotion ? undefined : staggerContainer}
+          initial="hidden"
+          whileInView="visible"
+          viewport={VIEWPORT_ONCE}
+          className="flex flex-wrap gap-2 pt-1"
+        >
+          {project.tech.map((t) => (
+            <motion.span
+              key={t}
+              variants={prefersReducedMotion ? undefined : fadeUpItem}
+              className="rounded border border-[rgba(245,245,240,0.12)] bg-[#181A1F] px-2.5 py-1 font-mono text-xs text-[#F5F5F0]"
+            >
+              {t}
+            </motion.span>
+          ))}
+        </motion.div>
+
+        {/* Actions */}
+        <div className="flex flex-wrap items-center gap-3 pt-2">
+          <a
+            href={project.live}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group inline-flex items-center gap-2 rounded-md bg-[#2457E6] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#1D4ED8] active:scale-[0.98] transition-all duration-200"
+          >
+            Live Demo
+            <ExternalLink
+              className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              aria-hidden="true"
+            />
+          </a>
+
+          <a
+            href={project.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-md border border-[rgba(245,245,240,0.18)] bg-[#181A1F] px-4 py-2.5 text-sm font-medium text-[#F5F5F0] hover:border-[#60A5FA] hover:text-[#60A5FA] active:scale-[0.98] transition-all duration-200"
+          >
+            <Github className="h-4 w-4" aria-hidden="true" />
+            GitHub
+          </a>
+
+          <button
+            type="button"
+            onClick={() => setExpanded((prev) => !prev)}
+            aria-expanded={expanded}
+            className="inline-flex items-center gap-1.5 rounded-md px-3 py-2 font-mono text-xs text-[#9CA3AF] hover:text-[#F5F5F0] transition-colors"
+          >
+            <span>{expanded ? "Hide Details" : "Engineering Details"}</span>
+            <ChevronDown
+              className={`h-3.5 w-3.5 transition-transform duration-200 ${
+                expanded ? "rotate-180" : ""
+              }`}
+              aria-hidden="true"
+            />
+          </button>
         </div>
-      </div>
-    </div>
+
+        {/* Progressive disclosure engineering details */}
+        <AnimatePresence initial={false}>
+          {expanded && (
+            <motion.div
+              initial={prefersReducedMotion ? false : { opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: "auto" }}
+              exit={prefersReducedMotion ? undefined : { opacity: 0, height: 0 }}
+              transition={{ duration: 0.28, ease: EDITORIAL_EASE }}
+              className="overflow-hidden"
+            >
+              <div className="mt-3 space-y-4 rounded-xl border border-[rgba(245,245,240,0.10)] bg-[#181A1F] p-5 text-sm">
+                <div>
+                  <h4 className="font-mono text-xs font-semibold text-[#60A5FA] mb-1">
+                    Problem
+                  </h4>
+                  <p className="text-[#9CA3AF] leading-relaxed">{project.problem}</p>
+                </div>
+                <div>
+                  <h4 className="font-mono text-xs font-semibold text-[#60A5FA] mb-1">
+                    Solution &amp; Architecture
+                  </h4>
+                  <p className="text-[#9CA3AF] leading-relaxed">{project.solution}</p>
+                </div>
+                <div>
+                  <h4 className="font-mono text-xs font-semibold text-[#60A5FA] mb-1">
+                    Key Engineering Decision
+                  </h4>
+                  <p className="text-[#F5F5F0]/90 leading-relaxed">{project.decision}</p>
+                </div>
+                <div>
+                  <h4 className="font-mono text-xs font-semibold text-[#60A5FA] mb-1.5">
+                    Main Features
+                  </h4>
+                  <ul className="space-y-1.5 text-[#9CA3AF]">
+                    {project.features.map((f) => (
+                      <li key={f} className="flex items-start gap-2">
+                        <span
+                          className="mt-2 h-1 w-1 rounded-full bg-[#60A5FA] shrink-0"
+                          aria-hidden="true"
+                        />
+                        <span>{f}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </motion.div>
+    </article>
   );
 };
 
 const Projects = () => {
+  const prefersReducedMotion = useReducedMotion();
+
   return (
     <section
       id="projects"
-      className="border-b border-[rgba(18,20,23,0.10)] bg-[#FAF9F5]"
+      aria-label="Selected Engineering Projects"
+      className="border-b border-[rgba(245,245,240,0.10)] bg-[#101114] text-[#F5F5F0]"
     >
-      <div className="mx-auto max-w-[1280px] px-6 md:px-10 py-16 md:py-24">
-        <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between pb-10 border-b border-[rgba(18,20,23,0.10)]">
+      <div className="mx-auto max-w-[1280px] px-6 md:px-10 py-20 md:py-28">
+        <motion.div
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={VIEWPORT_ONCE}
+          transition={{ duration: 0.55, ease: EDITORIAL_EASE }}
+          className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between pb-12 border-b border-[rgba(245,245,240,0.12)]"
+        >
           <div>
-            <p className="font-mono text-xs font-medium text-[#1D4ED8]">
+            <p className="font-mono text-xs md:text-[13px] font-medium text-[#60A5FA]">
               02 / Selected Work
             </p>
             <h2
-              className="mt-2 font-display font-bold tracking-[-0.025em] text-[#121417]"
-              style={{ fontSize: "clamp(1.85rem, 3.2vw, 2.5rem)" }}
+              className="mt-2 font-display font-bold tracking-[-0.03em] text-[#F5F5F0] leading-[1.08]"
+              style={{ fontSize: "clamp(2.25rem, 3.8vw, 3.25rem)" }}
             >
               Engineering Projects
             </h2>
           </div>
-          <p className="max-w-[46ch] text-sm md:text-base text-[#525760]">
-            Full-stack applications built to solve real workflows with clean APIs, database modeling, and responsive UIs.
+          <p className="max-w-[46ch] text-base text-[#9CA3AF] leading-relaxed">
+            Production web applications built end-to-end—click any showcase to launch the live app or expand engineering decisions.
           </p>
-        </div>
+        </motion.div>
 
-        <div className="divide-y divide-[rgba(18,20,23,0.10)]">
-          {projects.map((project, index) => {
-            const reversed = index % 2 === 1;
-            return (
-              <article
-                key={project.name}
-                className="py-14 first:pt-12 last:pb-0 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14 items-center"
-              >
-                <div
-                  className={`lg:col-span-7 space-y-5 ${
-                    reversed ? "lg:order-2" : "lg:order-1"
-                  }`}
-                >
-                  <div className="flex items-center gap-3 font-mono text-xs">
-                    <span className="font-semibold text-[#1D4ED8]">{project.number}</span>
-                    <span aria-hidden="true" className="text-[#525760]">/</span>
-                    <span className="text-[#525760]">{project.category}</span>
-                  </div>
-
-                  <h3 className="font-display text-2xl md:text-3xl font-bold tracking-tight text-[#121417]">
-                    {project.name}
-                  </h3>
-
-                  <p className="text-base leading-relaxed text-[#525760]">
-                    {project.summary}
-                  </p>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-1">
-                    <div>
-                      <h4 className="font-mono text-xs font-semibold text-[#121417] mb-1">
-                        Problem
-                      </h4>
-                      <p className="text-sm leading-relaxed text-[#525760]">
-                        {project.problem}
-                      </p>
-                    </div>
-                    <div>
-                      <h4 className="font-mono text-xs font-semibold text-[#121417] mb-1">
-                        Solution
-                      </h4>
-                      <p className="text-sm leading-relaxed text-[#525760]">
-                        {project.solution}
-                      </p>
-                    </div>
-                  </div>
-
-                  <div>
-                    <h4 className="font-mono text-xs font-semibold text-[#121417] mb-2">
-                      Main Features &amp; Technical Decision
-                    </h4>
-                    <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm text-[#525760]">
-                      {project.features.map((feature) => (
-                        <li key={feature} className="flex items-start gap-2">
-                          <span
-                            className="mt-2 h-1.5 w-1.5 rounded-full bg-[#1D4ED8] shrink-0"
-                            aria-hidden="true"
-                          />
-                          <span>{feature}</span>
-                        </li>
-                      ))}
-                    </ul>
-                    <p className="mt-3 text-sm leading-relaxed text-[#525760] border-l-2 border-[#1D4ED8]/40 pl-3">
-                      {project.decision}
-                    </p>
-                  </div>
-
-                  <div className="flex flex-wrap gap-2 pt-1">
-                    {project.tech.map((t) => (
-                      <span
-                        key={t}
-                        className="rounded border border-[rgba(18,20,23,0.12)] bg-white px-2.5 py-1 font-mono text-xs text-[#121417]"
-                      >
-                        {t}
-                      </span>
-                    ))}
-                  </div>
-
-                  <div className="flex flex-wrap items-center gap-3 pt-2">
-                    <a
-                      href={project.live}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-md bg-[#1D4ED8] px-4 py-2 text-sm font-semibold text-white hover:bg-[#1E40AF] transition-colors"
-                    >
-                      Live Demo
-                      <ExternalLink className="h-4 w-4" aria-hidden="true" />
-                    </a>
-
-                    <a
-                      href={project.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-md border border-[rgba(18,20,23,0.16)] bg-white px-4 py-2 text-sm font-medium text-[#121417] hover:border-[#1D4ED8] hover:text-[#1D4ED8] transition-colors"
-                    >
-                      <Github className="h-4 w-4" aria-hidden="true" />
-                      GitHub Source
-                    </a>
-                  </div>
-                </div>
-
-                <div
-                  className={`lg:col-span-5 ${
-                    reversed ? "lg:order-1" : "lg:order-2"
-                  }`}
-                >
-                  <ProductMockup type={project.mockup} />
-                </div>
-              </article>
-            );
-          })}
+        <div className="divide-y divide-[rgba(245,245,240,0.10)]">
+          {projects.map((project, index) => (
+            <ProjectShowcaseRow key={project.name} project={project} index={index} />
+          ))}
         </div>
       </div>
     </section>

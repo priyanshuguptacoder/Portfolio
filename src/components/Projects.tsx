@@ -1,10 +1,14 @@
 import { useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { ExternalLink, Github, ChevronDown } from "lucide-react";
-import vingoImg from "@/assets/projects/vingo.png";
+import vingoImg from "@/assets/projects/vingo.jpg";
+import vingoWebp from "@/assets/projects/vingo.webp";
 import prepmindImg from "@/assets/projects/prepmind.png";
+import prepmindWebp from "@/assets/projects/prepmind.webp";
 import cptrackerImg from "@/assets/projects/cptracker.jpg";
+import cptrackerWebp from "@/assets/projects/cptracker.webp";
 import hostelImg from "@/assets/projects/hostel.jpg";
+import hostelWebp from "@/assets/projects/hostel.webp";
 import {
   EDITORIAL_EASE,
   VIEWPORT_ONCE,
@@ -26,6 +30,9 @@ interface ProjectItem {
   github: string;
   live: string;
   image: string;
+  imageWebp: string;
+  imageWidth: number;
+  imageHeight: number;
   imageAlt: string;
   imageNote: string;
 }
@@ -44,8 +51,8 @@ const projects: ProjectItem[] = [
     decision:
       "Persisted order transitions in MongoDB prior to emitting room-scoped Socket.IO events so clients recover accurately after disconnects.",
     features: [
-      "Customer menu browsing, cart management, and checkout",
-      "Real-time order lifecycle updates via Socket.IO",
+      "Location-based restaurant discovery, cart, and checkout",
+      "Real-time delivery tracking via Socket.IO & OTP verification",
       "Razorpay payment verification",
       "Role-based auth & Cloudinary image management",
     ],
@@ -62,6 +69,9 @@ const projects: ProjectItem[] = [
     github: "https://github.com/priyanshuguptacoder/Vingo-Food-Delivery-App",
     live: "https://vingo-food-delivery-app-1.onrender.com/",
     image: vingoImg,
+    imageWebp: vingoWebp,
+    imageWidth: 1024,
+    imageHeight: 585,
     imageAlt: "Vingo Food Delivery live web application interface",
     imageNote: "Live deployment screenshot · vingo-food-delivery-app-1.onrender.com",
   },
@@ -70,23 +80,26 @@ const projects: ProjectItem[] = [
     name: "ExamNotesAI / PrepMind AI",
     category: "AI-Powered Exam Preparation Platform",
     summary:
-      "Smart exam preparation workspace helping students generate, organize, and export structured revision notes.",
+      "Smart exam preparation workspace powered by Google Gemini AI to generate, visualize, and export structured revision notes.",
     problem:
       "Students spend excessive hours condensing scattered lecture materials into concise, exam-ready revision summaries.",
     solution:
-      "Built a responsive study platform backed by Express REST APIs, MongoDB indexing, AI note synthesis, and Razorpay integration.",
+      "Built a responsive study platform backed by Express REST APIs, Google Gemini AI, MongoDB indexing, and Razorpay integration.",
     decision:
-      "Separated note generation workflows from the reading layout so exam notes, charts, and PDF exports remain predictable across viewports.",
+      "Separated AI note synthesis workflows from the reading layout so exam notes, Mermaid diagrams, charts, and PDF exports remain predictable across viewports.",
     features: [
-      "AI-powered exam notes & project documentation",
+      "Google Gemini AI exam & project note generation",
+      "Interactive visualizations & Mermaid diagrams",
+      "Downloadable PDF exports & notes history",
       "Credit-based generation with Razorpay checkout",
-      "Structured charts, graphs & PDF downloads",
-      "MongoDB user collections and authentication",
     ],
-    tech: ["React", "Node.js", "Express", "MongoDB", "Razorpay", "Tailwind CSS"],
+    tech: ["React", "Node.js", "Express", "MongoDB", "Gemini API", "Razorpay", "Tailwind CSS"],
     github: "https://github.com/priyanshuguptacoder/ExamNotesAI",
     live: "https://prepmind-ai-xpzl.onrender.com/",
     image: prepmindImg,
+    imageWebp: prepmindWebp,
+    imageWidth: 1024,
+    imageHeight: 640,
     imageAlt: "PrepMind AI live application interface",
     imageNote: "Live deployment screenshot · prepmind-ai-xpzl.onrender.com",
   },
@@ -95,23 +108,26 @@ const projects: ProjectItem[] = [
     name: "Competitive Programming Analytics Platform",
     category: "Developer Analytics Tool",
     summary:
-      "Personal DSA growth and analytics engine designed to unify competitive programming metrics and coding streaks.",
+      "Full-stack discipline engine tracking LeetCode and Codeforces streaks, monthly goals, revision insights, and problem distribution.",
     problem:
-      "Tracking progress manually across competitive judges makes it harder to spot topic gaps and maintain daily streaks.",
+      "Tracking progress manually across competitive judges makes it harder to spot forgotten topics, revision gaps, and daily streaks.",
     solution:
-      "Developed a full-stack tracking dashboard with backend API synchronization, streak computation, and topic analytics.",
+      "Developed a full-stack tracking dashboard syncing LeetCode and Codeforces stats with streak monitoring, spaced revision insights, and monthly planners.",
     decision:
-      "Normalized platform submissions into unified MongoDB schemas so streak calculation and progress dashboards stay decoupled from upstream APIs.",
+      "Normalized LeetCode and Codeforces submissions into unified MongoDB schemas so streak calculation, pace metrics, and revision reminders stay consistent.",
     features: [
-      "Automated coding platform sync & streak tracking",
-      "Topic-wise DSA analytics & growth metrics",
-      "Light & dark adaptive interface",
+      "Unified LeetCode & Codeforces sync and streak tracking",
+      "Difficulty breakdown & 7-day activity analytics",
+      "Monthly pace planner & daily revision recommendations",
       "RESTful Node/Express data aggregation",
     ],
     tech: ["React", "Node.js", "Express", "MongoDB"],
     github: "https://github.com/priyanshuguptacoder/LeetCode-Tracker",
     live: "https://competativeprogrammingtrackerpriyanshu.vercel.app/",
     image: cptrackerImg,
+    imageWebp: cptrackerWebp,
+    imageWidth: 1024,
+    imageHeight: 761,
     imageAlt: "Competitive Programming Analytics Platform live interface",
     imageNote: "Live deployment dashboard · competativeprogrammingtrackerpriyanshu.vercel.app",
   },
@@ -120,23 +136,26 @@ const projects: ProjectItem[] = [
     name: "Hostel Management System",
     category: "Campus Operations Application",
     summary:
-      "Role-based campus hostel portal automating room administration, student records, and authentication workflows.",
+      "Role-based campus hostel portal automating attendance, billing, room allocation, complaints, and announcements.",
     problem:
-      "Manual hostel spreadsheets and paper records create bottlenecks for administrators and students managing room records.",
+      "Manual hostel spreadsheets and paper records create bottlenecks for wardens and students managing attendance, bills, and maintenance requests.",
     solution:
-      "Implemented an Express + MongoDB backend with multi-role JWT and Google OAuth authentication for students and hostel staff.",
+      "Implemented a Node.js, Express, and MongoDB application with Google OAuth, JWT role-based access control, and student/warden dashboards.",
     decision:
-      "Enforced role boundaries at Express middleware layers so administrative actions remain isolated from student endpoints.",
+      "Enforced role boundaries at Express middleware layers so administrative actions remain strictly isolated from student endpoints.",
     features: [
-      "Multi-role JWT & OAuth authentication",
-      "Centralized room allocation & student records",
-      "Structured Express REST APIs",
-      "MongoDB schema modeling",
+      "Google OAuth & multi-role JWT authentication (Student / Warden)",
+      "Attendance overview, billing status, and room tracking",
+      "Complaint submission and hostel announcements",
+      "MongoDB schema modeling with Express REST APIs",
     ],
-    tech: ["Node.js", "Express", "MongoDB", "JWT"],
+    tech: ["Node.js", "Express", "MongoDB", "JWT", "Google OAuth", "JavaScript"],
     github: "https://github.com/priyanshuguptacoder/hostelpriyanshu",
     live: "https://hostel-management-system-hqg0.onrender.com/",
     image: hostelImg,
+    imageWebp: hostelWebp,
+    imageWidth: 1024,
+    imageHeight: 555,
     imageAlt: "Hostel Management System live application portal",
     imageNote: "Live deployment screenshot · hostel-management-system-hqg0.onrender.com",
   },
@@ -171,12 +190,18 @@ const ProjectShowcaseRow = ({
           className="group block overflow-hidden rounded-xl border border-[rgba(245,245,240,0.12)] bg-[#181A1F]"
         >
           <div className="aspect-[16/10] w-full overflow-hidden bg-[#101114]">
-            <img
-              src={project.image}
-              alt={project.imageAlt}
-              loading="lazy"
-              className="h-full w-full object-cover object-top transition-transform duration-300 ease-out group-hover:scale-[1.02]"
-            />
+            <picture>
+              <source srcSet={project.imageWebp} type="image/webp" />
+              <img
+                src={project.image}
+                alt={project.imageAlt}
+                width={project.imageWidth}
+                height={project.imageHeight}
+                loading="lazy"
+                decoding="async"
+                className="h-full w-full object-cover object-top transition-transform duration-300 ease-out group-hover:scale-[1.02]"
+              />
+            </picture>
           </div>
           <div className="flex items-center justify-between border-t border-[rgba(245,245,240,0.08)] px-4 py-2.5 font-mono text-[11px] text-[#9CA3AF]">
             <span className="truncate">{project.imageNote}</span>

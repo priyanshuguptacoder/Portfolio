@@ -31,13 +31,13 @@ const Navbar = () => {
         return;
       }
 
-      const darkIds = ["projects", "contact"];
-      const navMidY = 32;
+      const darkIds = ["projects", "contact", "footer"];
+      const navMidY = 36;
       const touchingDark = darkIds.some((id) => {
         const el = document.getElementById(id);
         if (!el) return false;
         const rect = el.getBoundingClientRect();
-        return rect.top <= navMidY && rect.bottom > navMidY;
+        return rect.top <= navMidY && rect.bottom > 8;
       });
       setOnDarkSection(touchingDark);
     };

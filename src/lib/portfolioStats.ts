@@ -15,6 +15,7 @@ export const PORTFOLIO_STATS = {
   },
   codechef: {
     rating: 1687,
+    tier: "3 Star",
     stars: "⭐️⭐️⭐️",
   },
   atcoder: {

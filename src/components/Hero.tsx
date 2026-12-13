@@ -1,5 +1,6 @@
 import { motion, useReducedMotion } from "framer-motion";
 import profileImg from "@/assets/profile.jpg";
+import profileWebp from "@/assets/profile.webp";
 import { ArrowRight, Download, Mail, Github, Linkedin, ExternalLink } from "lucide-react";
 import { EDITORIAL_EASE } from "@/lib/animations";
 
@@ -162,12 +163,18 @@ const Hero = () => {
               className="w-full max-w-[390px] rounded-xl border border-[rgba(18,20,23,0.12)] bg-white p-3.5 shadow-[0_18px_48px_-16px_rgba(18,20,23,0.10)]"
             >
               <div className="aspect-square overflow-hidden rounded-lg bg-[#E8E5DD]">
-                <img
-                  src={profileImg}
-                  alt="Priyanshu Gupta — Full-Stack Developer at NIT Jalandhar"
-                  className="h-full w-full object-cover object-center transition-transform duration-500 hover:scale-[1.02]"
-                  loading="eager"
-                />
+                <picture>
+                  <source srcSet={profileWebp} type="image/webp" />
+                  <img
+                    src={profileImg}
+                    alt="Priyanshu Gupta — Full-Stack Developer at NIT Jalandhar"
+                    width={800}
+                    height={852}
+                    className="h-full w-full object-cover object-center transition-transform duration-500 hover:scale-[1.02]"
+                    loading="eager"
+                    decoding="sync"
+                  />
+                </picture>
               </div>
               <div className="mt-3.5 flex items-center justify-between px-1 font-mono text-xs text-[#525760]">
                 <span className="font-medium text-[#121417]">NIT Jalandhar</span>

@@ -7,7 +7,7 @@ const Footer = () => {
   };
 
   return (
-    <footer className="bg-[#101114] text-[#F5F5F0]">
+    <footer id="footer" className="bg-[#101114] text-[#F5F5F0]">
       <div className="mx-auto max-w-[1280px] px-6 md:px-10 py-10 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
         <div className="space-y-1">
           <p className="font-display text-sm font-bold text-[#F5F5F0]">

@@ -119,7 +119,7 @@ const CompetitiveProgramming = () => {
                 <AnimatedCounter target={PORTFOLIO_STATS.consistency.streak} suffix=" Days" />
               </p>
               <p className="mt-1.5 font-mono text-xs text-[#525760]">
-                320-day coding streak
+                {PORTFOLIO_STATS.consistency.streak}-day coding streak
               </p>
             </div>
 
@@ -269,7 +269,7 @@ const CompetitiveProgramming = () => {
                   </h3>
                 </div>
                 <span className="inline-flex items-center gap-1.5 rounded-md border border-violet-700/25 bg-violet-50 px-3 py-1 font-mono text-xs font-semibold text-violet-900">
-                  3 Star
+                  {PORTFOLIO_STATS.codechef.tier}
                 </span>
               </div>
 

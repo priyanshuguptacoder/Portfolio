@@ -1,7 +1,6 @@
 import { useEffect } from "react";
 import { useParams, Link, Navigate } from "react-router-dom";
-import { motion } from "framer-motion";
-import { ArrowLeft, Clock, Calendar, Tag } from "lucide-react";
+import { ArrowLeft, Clock, Calendar } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import BlogRenderer from "@/components/blog/BlogRenderer";
@@ -13,7 +12,6 @@ const BlogDetailPage = () => {
   const blog = getBlogBySlug(slug ?? "");
   const related = getRelatedBlogs(slug ?? "");
 
-  // Dynamic SEO meta tags
   useEffect(() => {
     if (!blog) return;
 
@@ -21,10 +19,14 @@ const BlogDetailPage = () => {
 
     const setMeta = (name: string, content: string, prop = false) => {
       const selector = prop ? `meta[property="${name}"]` : `meta[name="${name}"]`;
-      let el = document.querySelector(selector) as HTMLMetaElement;
+      let el = document.querySelector(selector) as HTMLMetaElement | null;
       if (!el) {
         el = document.createElement("meta");
-        prop ? el.setAttribute("property", name) : el.setAttribute("name", name);
+        if (prop) {
+          el.setAttribute("property", name);
+        } else {
+          el.setAttribute("name", name);
+        }
         document.head.appendChild(el);
       }
       el.setAttribute("content", content);
@@ -37,110 +39,90 @@ const BlogDetailPage = () => {
     setMeta("twitter:title", blog.seoTitle);
     setMeta("twitter:description", blog.metaDescription);
 
-    // Cleanup on unmount
     return () => {
       document.title = "Priyanshu Gupta | Full-Stack Developer · NIT Jalandhar";
-      setMeta("description", "Priyanshu Gupta is a CSE undergraduate at NIT Jalandhar and full-stack web developer focused on backend development, DSA, competitive programming, and scalable web applications.");
+      setMeta(
+        "description",
+        "Priyanshu Gupta is a CSE undergraduate at NIT Jalandhar and full-stack web developer focused on backend development, DSA, competitive programming, and scalable web applications."
+      );
       setMeta("og:title", "Priyanshu Gupta | Full-Stack Developer · NIT Jalandhar", true);
-      setMeta("og:description", "Priyanshu Gupta is a CSE undergraduate at NIT Jalandhar and full-stack web developer focused on backend development, DSA, competitive programming, and scalable web applications.", true);
+      setMeta(
+        "og:description",
+        "Priyanshu Gupta is a CSE undergraduate at NIT Jalandhar and full-stack web developer focused on backend development, DSA, competitive programming, and scalable web applications.",
+        true
+      );
       setMeta("twitter:title", "Priyanshu Gupta | Full-Stack Developer · NIT Jalandhar");
-      setMeta("twitter:description", "Priyanshu Gupta is a CSE undergraduate at NIT Jalandhar and full-stack web developer focused on backend development, DSA, competitive programming, and scalable web applications.");
+      setMeta(
+        "twitter:description",
+        "Priyanshu Gupta is a CSE undergraduate at NIT Jalandhar and full-stack web developer focused on backend development, DSA, competitive programming, and scalable web applications."
+      );
     };
   }, [blog]);
 
-  // 404 if slug not found
   if (!blog) return <Navigate to="/blog" replace />;
 
   return (
-    <div
-      className="relative min-h-screen overflow-x-hidden"
-      style={{ background: "linear-gradient(180deg, #020617 0%, #020617 60%, #030a1a 100%)" }}
-    >
+    <div className="min-h-screen bg-[#FAF9F5] text-[#121417]">
       <Navbar />
 
-      <main className="container mx-auto px-6 max-w-3xl pt-32 pb-24">
-
-        {/* Back */}
-        <motion.div
-          initial={{ opacity: 0, x: -10 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.3 }}
-          className="mb-10"
-        >
+      <main className="mx-auto max-w-[780px] px-6 py-14 md:py-20">
+        <div className="mb-10">
           <Link
             to="/blog"
-            className="inline-flex items-center gap-2 text-white/40 hover:text-white text-sm transition-colors"
+            className="inline-flex items-center gap-2 font-mono text-xs text-[#525760] hover:text-[#1D4ED8] transition-colors"
           >
-            <ArrowLeft size={14} />
+            <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
             All Articles
           </Link>
-        </motion.div>
+        </div>
 
-        {/* Article Header */}
-        <motion.header
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-          className="mb-12"
-        >
-          {/* Tags */}
-          <div className="flex flex-wrap gap-2 mb-5">
+        <header className="mb-10">
+          <div className="flex flex-wrap gap-2 mb-4">
             {blog.tags.map((tag) => (
               <span
                 key={tag}
-                className="inline-flex items-center gap-1 text-[10px] font-mono uppercase tracking-widest px-2.5 py-1 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/20"
+                className="rounded border border-[rgba(18,20,23,0.10)] bg-white px-2.5 py-0.5 font-mono text-[11px] text-[#1D4ED8]"
               >
-                <Tag size={8} />
                 {tag}
               </span>
             ))}
           </div>
 
-          {/* Title */}
-          <h1 className="text-3xl sm:text-4xl font-black text-white leading-tight tracking-tight mb-6">
+          <h1
+            className="font-display font-bold text-[#121417] leading-tight tracking-tight mb-5"
+            style={{ fontSize: "clamp(1.85rem, 3.6vw, 2.75rem)" }}
+          >
             {blog.title}
           </h1>
 
-          {/* Meta */}
-          <div className="flex items-center gap-4 text-white/35 text-[12px] pb-8 border-b border-white/[0.06]">
-            <span className="flex items-center gap-1.5">
-              <Calendar size={12} />
+          <div className="flex flex-wrap items-center gap-5 font-mono text-xs text-[#525760] pb-8 border-b border-[rgba(18,20,23,0.10)]">
+            <span className="inline-flex items-center gap-1.5">
+              <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
               {new Date(blog.date).toLocaleDateString("en-US", {
-                month: "long", day: "numeric", year: "numeric"
+                month: "long",
+                day: "numeric",
+                year: "numeric",
               })}
             </span>
-            <span className="flex items-center gap-1.5">
-              <Clock size={12} />
+            <span className="inline-flex items-center gap-1.5">
+              <Clock className="h-3.5 w-3.5" aria-hidden="true" />
               {blog.readTime}
             </span>
           </div>
-        </motion.header>
+        </header>
 
-        {/* Blog Content */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-        >
+        <article>
           <BlogRenderer content={blog.content} />
-        </motion.div>
+        </article>
 
-        {/* Related Posts */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-        >
-          <RelatedPosts blogs={related} />
-        </motion.div>
+        <RelatedPosts blogs={related} />
 
-        {/* Back to blog list */}
-        <div className="mt-12 pt-8 border-t border-white/[0.06]">
+        <div className="mt-12 pt-8 border-t border-[rgba(18,20,23,0.10)]">
           <Link
             to="/blog"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-white/50 hover:text-cyan-400 transition-colors"
+            className="inline-flex items-center gap-2 font-mono text-xs font-medium text-[#525760] hover:text-[#1D4ED8] transition-colors"
           >
-            <ArrowLeft size={14} />
+            <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
             Back to all articles
           </Link>
         </div>

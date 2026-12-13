@@ -1,74 +1,58 @@
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
 import { ArrowLeft } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import BlogCard from "@/components/blog/BlogCard";
 import { blogs } from "@/data/blogs";
-import { sectionVariants, itemVariants, fastStaggerVariants } from "@/lib/animations";
 
 const BlogListPage = () => {
-  // Update document title and meta for SEO
   useEffect(() => {
     document.title = "Blog | Priyanshu Gupta – DSA, Backend & System Design";
     const meta = document.querySelector('meta[name="description"]');
-    if (meta) meta.setAttribute("content", "Articles on DSA, LeetCode problem solving, backend development with Node.js, and system design by Priyanshu Gupta.");
+    if (meta) {
+      meta.setAttribute(
+        "content",
+        "Articles on DSA, LeetCode problem solving, backend development with Node.js, and system design by Priyanshu Gupta."
+      );
+    }
   }, []);
 
   return (
-    <div
-      className="relative min-h-screen overflow-x-hidden"
-      style={{ background: "linear-gradient(180deg, #020617 0%, #020617 60%, #030a1a 100%)" }}
-    >
+    <div className="min-h-screen bg-[#FAF9F5] text-[#121417]">
       <Navbar />
 
-      <main className="container mx-auto px-6 max-w-6xl pt-32 pb-24">
-        {/* Back to portfolio */}
-        <motion.div
-          initial={{ opacity: 0, x: -10 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.3 }}
-          className="mb-12"
-        >
+      <main className="mx-auto max-w-[1280px] px-6 md:px-10 py-14 md:py-20">
+        <div className="mb-10">
           <Link
             to="/"
-            className="inline-flex items-center gap-2 text-white/40 hover:text-white text-sm transition-colors"
+            className="inline-flex items-center gap-2 font-mono text-xs text-[#525760] hover:text-[#1D4ED8] transition-colors"
           >
-            <ArrowLeft size={14} />
+            <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
             Back to Portfolio
           </Link>
-        </motion.div>
+        </div>
 
-        {/* Header */}
-        <motion.div
-          className="mb-16"
-          initial="hidden"
-          animate="visible"
-          variants={sectionVariants}
-        >
-          <motion.p variants={itemVariants} className="text-cyan-400 font-mono text-[10px] tracking-[0.3em] uppercase mb-4 font-bold">
-            Writing
-          </motion.p>
-          <motion.h1 variants={itemVariants} className="font-heading text-4xl sm:text-5xl font-black text-white mb-4 tracking-tight">
+        <header className="mb-12 pb-10 border-b border-[rgba(18,20,23,0.10)]">
+          <p className="font-mono text-xs font-medium text-[#1D4ED8] mb-2">
+            Writing &amp; Engineering Notes
+          </p>
+          <h1
+            className="font-display font-bold tracking-[-0.03em] text-[#121417]"
+            style={{ fontSize: "clamp(2.25rem, 4vw, 3.25rem)" }}
+          >
             Blog
-          </motion.h1>
-          <motion.p variants={itemVariants} className="text-white/45 text-base max-w-xl leading-relaxed">
+          </h1>
+          <p className="mt-3 max-w-[60ch] text-base text-[#525760] leading-relaxed">
             Articles on DSA patterns, LeetCode problem solving, backend development, and system design.
-          </motion.p>
-        </motion.div>
+          </p>
+        </header>
 
-        {/* Blog Grid */}
-        <motion.div
-          className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"
-          initial="hidden"
-          animate="visible"
-          variants={fastStaggerVariants}
-        >
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {blogs.map((blog, i) => (
             <BlogCard key={blog.slug} blog={blog} index={i} />
           ))}
-        </motion.div>
+        </div>
       </main>
 
       <Footer />

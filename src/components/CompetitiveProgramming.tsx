@@ -1,0 +1,321 @@
+import { ArrowUpRight, Flame, CalendarCheck2, Trophy, Award, Code2 } from "lucide-react";
+import { PORTFOLIO_STATS } from "@/lib/portfolioStats";
+
+const CompetitiveProgramming = () => {
+  return (
+    <section
+      id="competitive-programming"
+      aria-label="Competitive Programming Achievements"
+      className="border-b border-[rgba(18,20,23,0.10)] bg-[#FAF9F5]"
+    >
+      <div className="mx-auto max-w-[1280px] px-6 md:px-10 py-16 md:py-24 space-y-12">
+        {/* 01. Section heading and introduction */}
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end pb-10 border-b border-[rgba(18,20,23,0.10)]">
+          <div className="lg:col-span-7 space-y-2.5">
+            <p className="font-mono text-xs font-medium text-[#1D4ED8]">
+              01 / Algorithmic Problem Solving
+            </p>
+            <h2
+              className="font-display font-bold tracking-[-0.025em] text-[#121417]"
+              style={{ fontSize: "clamp(2rem, 3.4vw, 2.75rem)" }}
+            >
+              Competitive Programming
+            </h2>
+            <p className="max-w-[58ch] text-base text-[#525760] leading-relaxed">
+              Algorithmic problem solving and rated contest performance across LeetCode, Codeforces, CodeChef, and AtCoder.
+            </p>
+          </div>
+
+          <div className="lg:col-span-5 flex lg:justify-end">
+            <p className="font-mono text-xs text-[#525760] border border-[rgba(18,20,23,0.10)] bg-white rounded-lg px-4 py-2.5">
+              Recorded metrics across competitive coding platforms
+            </p>
+          </div>
+        </div>
+
+        {/* 02. Overall coding statistics */}
+        <div
+          aria-label="Overall coding statistics"
+          className="rounded-xl border border-[rgba(18,20,23,0.10)] bg-white p-6 md:p-8"
+        >
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-3 lg:grid-cols-12 md:gap-0 md:divide-x md:divide-[rgba(18,20,23,0.10)] items-center">
+            <div className="md:pr-6 lg:col-span-5 lg:pr-8">
+              <div className="flex items-center gap-2 font-mono text-xs text-[#1D4ED8]">
+                <Code2 className="h-4 w-4" aria-hidden="true" />
+                <span>Total Problems Solved</span>
+              </div>
+              <p className="mt-2 font-display text-4xl md:text-5xl font-extrabold tabular-nums tracking-tight text-[#121417]">
+                {PORTFOLIO_STATS.total.problemsSolved}+
+              </p>
+              <p className="mt-2 text-sm text-[#525760]">
+                Data structures, algorithms, and timed contest problems solved across platforms.
+              </p>
+            </div>
+
+            <div className="md:px-6 lg:col-span-3 lg:px-8">
+              <div className="flex items-center gap-2 font-mono text-xs text-[#525760]">
+                <Flame className="h-4 w-4 text-[#1D4ED8]" aria-hidden="true" />
+                <span>Coding Streak</span>
+              </div>
+              <p className="mt-2 font-display text-3xl md:text-4xl font-bold tabular-nums tracking-tight text-[#121417] whitespace-nowrap">
+                {PORTFOLIO_STATS.consistency.streak} Days
+              </p>
+              <p className="mt-1.5 font-mono text-xs text-[#525760]">
+                320-day coding streak
+              </p>
+            </div>
+
+            <div className="md:pl-6 lg:col-span-4 lg:pl-8">
+              <div className="flex items-center gap-2 font-mono text-xs text-[#525760]">
+                <CalendarCheck2 className="h-4 w-4 text-[#1D4ED8]" aria-hidden="true" />
+                <span>Active Coding Days</span>
+              </div>
+              <p className="mt-2 font-display text-3xl md:text-4xl font-bold tabular-nums tracking-tight text-[#121417] whitespace-nowrap">
+                {PORTFOLIO_STATS.consistency.activeDays} Days
+              </p>
+              <p className="mt-1.5 font-mono text-xs text-[#525760]">
+                Consistent daily practice recorded
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* 03. Individual platform performance (2x2 grid on desktop & tablet) */}
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+          {/* LeetCode */}
+          <a
+            href="https://leetcode.com/u/invisiblemanfromheart/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group relative flex flex-col justify-between rounded-xl border border-[rgba(18,20,23,0.12)] bg-white p-6 md:p-7 hover:border-[#B45309]/50 transition-colors"
+          >
+            <div>
+              <div className="flex items-start justify-between gap-4">
+                <div>
+                  <span className="font-mono text-[11px] uppercase tracking-wider text-[#B45309]">
+                    Contest &amp; DSA Profile
+                  </span>
+                  <h3 className="mt-1 font-display text-2xl font-bold text-[#121417] group-hover:text-[#1D4ED8] transition-colors">
+                    LeetCode
+                  </h3>
+                </div>
+                <span className="inline-flex items-center gap-1.5 rounded-md border border-amber-700/25 bg-amber-50 px-3 py-1 font-mono text-xs font-semibold text-amber-900">
+                  <Trophy className="h-3.5 w-3.5 text-amber-700" aria-hidden="true" />
+                  {PORTFOLIO_STATS.leetcode.tier}
+                </span>
+              </div>
+
+              <div className="mt-6 flex flex-wrap items-baseline gap-x-6 gap-y-2 pb-5 border-b border-[rgba(18,20,23,0.08)]">
+                <div>
+                  <span className="font-mono text-xs text-[#525760] block">Rating</span>
+                  <span className="font-display text-4xl font-extrabold tabular-nums text-[#121417]">
+                    {PORTFOLIO_STATS.leetcode.rating}
+                  </span>
+                </div>
+                <div>
+                  <span className="font-mono text-xs text-[#525760] block">Problems Solved</span>
+                  <span className="font-display text-2xl font-bold tabular-nums text-[#121417]">
+                    {PORTFOLIO_STATS.leetcode.problemsSolved}+
+                  </span>
+                </div>
+                <div>
+                  <span className="font-mono text-xs text-[#525760] block">Contest Standing</span>
+                  <span className="font-mono text-sm font-semibold text-amber-900">
+                    Top {PORTFOLIO_STATS.leetcode.topPercentage}
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 font-mono text-xs text-[#525760]">
+              <span className="truncate">@invisiblemanfromheart</span>
+              <span className="inline-flex items-center gap-1 whitespace-nowrap shrink-0 font-medium text-[#121417] group-hover:text-[#1D4ED8] transition-colors">
+                View Profile
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </span>
+            </div>
+          </a>
+
+          {/* Codeforces */}
+          <a
+            href="https://codeforces.com/profile/invisiblemanfromheart"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group relative flex flex-col justify-between rounded-xl border border-[rgba(18,20,23,0.12)] bg-white p-6 md:p-7 hover:border-[#0369A1]/50 transition-colors"
+          >
+            <div>
+              <div className="flex items-start justify-between gap-4">
+                <div>
+                  <span className="font-mono text-[11px] uppercase tracking-wider text-[#0369A1]">
+                    Competitive Programming Profile
+                  </span>
+                  <h3 className="mt-1 font-display text-2xl font-bold text-[#121417] group-hover:text-[#1D4ED8] transition-colors">
+                    Codeforces
+                  </h3>
+                </div>
+                <span className="inline-flex items-center gap-1.5 rounded-md border border-cyan-700/25 bg-cyan-50 px-3 py-1 font-mono text-xs font-semibold text-cyan-900">
+                  <Award className="h-3.5 w-3.5 text-cyan-700" aria-hidden="true" />
+                  {PORTFOLIO_STATS.codeforces.tier}
+                </span>
+              </div>
+
+              <div className="mt-6 flex flex-wrap items-baseline gap-x-8 gap-y-2 pb-5 border-b border-[rgba(18,20,23,0.08)]">
+                <div>
+                  <span className="font-mono text-xs text-[#525760] block">Rating</span>
+                  <span className="font-display text-4xl font-extrabold tabular-nums text-[#121417]">
+                    {PORTFOLIO_STATS.codeforces.rating}
+                  </span>
+                </div>
+                <div>
+                  <span className="font-mono text-xs text-[#525760] block">Problems Solved</span>
+                  <span className="font-display text-2xl font-bold tabular-nums text-[#121417]">
+                    {PORTFOLIO_STATS.codeforces.problemsSolved}+
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 font-mono text-xs text-[#525760]">
+              <span className="truncate">@invisiblemanfromheart</span>
+              <span className="inline-flex items-center gap-1 whitespace-nowrap shrink-0 font-medium text-[#121417] group-hover:text-[#1D4ED8] transition-colors">
+                View Profile
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </span>
+            </div>
+          </a>
+
+          {/* CodeChef */}
+          <a
+            href="https://www.codechef.com/users/invisibleman01"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group relative flex flex-col justify-between rounded-xl border border-[rgba(18,20,23,0.12)] bg-white p-6 md:p-7 hover:border-[#6D28D9]/45 transition-colors"
+          >
+            <div>
+              <div className="flex items-start justify-between gap-4">
+                <div>
+                  <span className="font-mono text-[11px] uppercase tracking-wider text-[#6D28D9]">
+                    Rated Contest Division
+                  </span>
+                  <h3 className="mt-1 font-display text-2xl font-bold text-[#121417] group-hover:text-[#1D4ED8] transition-colors">
+                    CodeChef
+                  </h3>
+                </div>
+                <span className="inline-flex items-center gap-1.5 rounded-md border border-violet-700/25 bg-violet-50 px-3 py-1 font-mono text-xs font-semibold text-violet-900">
+                  3 Star
+                </span>
+              </div>
+
+              <div className="mt-6 flex flex-wrap items-baseline justify-between gap-4 pb-5 border-b border-[rgba(18,20,23,0.08)]">
+                <div>
+                  <span className="font-mono text-xs text-[#525760] block">Rating</span>
+                  <span className="font-display text-4xl font-extrabold tabular-nums text-[#121417]">
+                    {PORTFOLIO_STATS.codechef.rating}
+                  </span>
+                </div>
+                <p className="max-w-[30ch] text-xs text-[#525760] leading-relaxed">
+                  Three-star rated competitive programming achievement on CodeChef.
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 font-mono text-xs text-[#525760]">
+              <span className="truncate">@invisibleman01</span>
+              <span className="inline-flex items-center gap-1 whitespace-nowrap shrink-0 font-medium text-[#121417] group-hover:text-[#1D4ED8] transition-colors">
+                View Profile
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </span>
+            </div>
+          </a>
+
+          {/* AtCoder */}
+          <a
+            href="https://atcoder.jp/users/priyanshu_01"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group relative flex flex-col justify-between rounded-xl border border-[rgba(18,20,23,0.12)] bg-white p-6 md:p-7 hover:border-[#15803D]/45 transition-colors"
+          >
+            <div>
+              <div className="flex items-start justify-between gap-4">
+                <div>
+                  <span className="font-mono text-[11px] uppercase tracking-wider text-[#15803D]">
+                    Algorithmic Contests
+                  </span>
+                  <h3 className="mt-1 font-display text-2xl font-bold text-[#121417] group-hover:text-[#1D4ED8] transition-colors">
+                    AtCoder
+                  </h3>
+                </div>
+                <span className="inline-flex items-center gap-1.5 rounded-md border border-emerald-700/25 bg-emerald-50 px-3 py-1 font-mono text-xs font-semibold text-emerald-900">
+                  {PORTFOLIO_STATS.atcoder.tier}
+                </span>
+              </div>
+
+              <div className="mt-6 flex flex-wrap items-baseline justify-between gap-4 pb-5 border-b border-[rgba(18,20,23,0.08)]">
+                <div>
+                  <span className="font-mono text-xs text-[#525760] block">Rating</span>
+                  <span className="font-display text-4xl font-extrabold tabular-nums text-[#121417]">
+                    {PORTFOLIO_STATS.atcoder.rating}
+                  </span>
+                </div>
+                <p className="max-w-[30ch] text-xs text-[#525760] leading-relaxed">
+                  Green tier competitor participating in AtCoder rated contests.
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 font-mono text-xs text-[#525760]">
+              <span className="truncate">@priyanshu_01</span>
+              <span className="inline-flex items-center gap-1 whitespace-nowrap shrink-0 font-medium text-[#121417] group-hover:text-[#1D4ED8] transition-colors">
+                View Profile
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </span>
+            </div>
+          </a>
+        </div>
+
+        {/* 04. Consistency & Problem Solving subsection */}
+        <div className="rounded-xl border border-[rgba(18,20,23,0.10)] bg-[#F2F0EA]/65 p-6 md:p-8">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-center">
+            <div className="lg:col-span-4 space-y-1.5">
+              <h3 className="font-display text-xl font-bold text-[#121417]">
+                Consistency &amp; Problem Solving
+              </h3>
+              <p className="text-sm text-[#525760]">
+                Sustained algorithmic practice and recorded contest milestones.
+              </p>
+            </div>
+
+            <dl className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 font-mono text-xs">
+              <div className="rounded-lg border border-[rgba(18,20,23,0.08)] bg-white p-4">
+                <dt className="text-[#525760]">Combined Volume</dt>
+                <dd className="mt-1.5 text-base font-bold text-[#121417] tabular-nums">
+                  {PORTFOLIO_STATS.total.problemsSolved}+ solved
+                </dd>
+              </div>
+              <div className="rounded-lg border border-[rgba(18,20,23,0.08)] bg-white p-4">
+                <dt className="text-[#525760]">Daily Streak</dt>
+                <dd className="mt-1.5 text-base font-bold text-[#121417] tabular-nums">
+                  {PORTFOLIO_STATS.consistency.streak} days
+                </dd>
+              </div>
+              <div className="rounded-lg border border-[rgba(18,20,23,0.08)] bg-white p-4">
+                <dt className="text-[#525760]">Active Days</dt>
+                <dd className="mt-1.5 text-base font-bold text-[#121417] tabular-nums">
+                  {PORTFOLIO_STATS.consistency.activeDays} days
+                </dd>
+              </div>
+              <div className="rounded-lg border border-[rgba(18,20,23,0.08)] bg-white p-4">
+                <dt className="text-[#525760]">Highest Contest Tier</dt>
+                <dd className="mt-1.5 text-base font-bold text-[#1D4ED8] tabular-nums">
+                  {PORTFOLIO_STATS.leetcode.tier} ({PORTFOLIO_STATS.leetcode.rating})
+                </dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default CompetitiveProgramming;

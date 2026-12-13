@@ -1,136 +1,80 @@
-import { motion } from "framer-motion";
-import { Server, Layout, Brain, Wrench, Code2, Cloud } from "lucide-react";
-import { cn } from "@/lib/utils";
-import { sectionVariants, itemVariants, cardVariants, fastStaggerVariants } from "@/lib/animations";
+interface SkillCategory {
+  category: string;
+  items: string[];
+}
 
-const categories = [
+const skillCategories: SkillCategory[] = [
   {
-    icon: Server,
-    title: "Backend Development",
-    items: ["Node.js", "Express.js", "GraphQL", "REST APIs", "System Design", "JWT Auth"],
-    isDominant: false,
-  },
-  {
-    icon: Layout,
-    title: "Frontend Development",
-    items: ["React.js", "Next.js", "Redux", "Tailwind CSS", "Material UI", "WebSockets"],
-    isDominant: false,
-  },
-  {
-    icon: Code2,
-    title: "Languages",
+    category: "Languages",
     items: ["C++", "JavaScript", "TypeScript", "Python", "SQL"],
-    isDominant: false,
   },
   {
-    icon: Cloud,
-    title: "Services / Integrations",
-    items: ["Razorpay", "Socket.io", "Cloudinary", "GEMINI API"],
-    isDominant: false,
+    category: "Frontend",
+    items: ["React", "Next.js", "Redux Toolkit", "Tailwind CSS", "Material UI"],
   },
   {
-    icon: Brain,
-    title: "Core CS",
-    items: ["Data Structures & Algorithms", "OOP", "Full-Stack Web Development"],
-    isDominant: false,
+    category: "Backend",
+    items: ["Node.js", "Express.js", "REST APIs", "GraphQL", "Socket.IO", "JWT Auth"],
   },
   {
-    icon: Wrench,
-    title: "Developer Tools",
+    category: "Database & Integrations",
+    items: ["MongoDB", "Razorpay", "Cloudinary", "Gemini API"],
+  },
+  {
+    category: "Developer Tools",
     items: ["Git", "GitHub", "Postman", "MongoDB Compass", "VS Code"],
-    isDominant: false,
   },
 ];
 
-const Skills = () => (
-  <section id="skills" className="py-32 relative overflow-hidden" aria-label="Technical Skills of Priyanshu Gupta">
-    <motion.div
-      className="container mx-auto px-6"
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, margin: "-80px" }}
-      variants={sectionVariants}
+const Skills = () => {
+  return (
+    <section
+      id="skills"
+      className="border-b border-[rgba(18,20,23,0.10)] bg-white"
     >
-      <motion.div variants={itemVariants} className="text-center mb-24">
-        <p className="text-cyan-400 font-mono text-[10px] tracking-[0.3em] uppercase mb-4 font-bold">
-          Capabilities
-        </p>
-        <h2 className="font-heading text-4xl sm:text-5xl font-black text-white">
-          Technical Arsenal
-        </h2>
-      </motion.div>
-
-      <motion.div
-        className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto items-stretch"
-        variants={fastStaggerVariants}
-      >
-        {categories.map((c, i) => (
-          <motion.div
-            key={c.title}
-            variants={cardVariants}
-            className={cn(
-              // Wrapper: gradient border shell
-              "group relative rounded-3xl h-full",
-              c.isDominant
-                ? "p-[2px] bg-gradient-to-br from-cyan-500/50 to-blue-500/50 scale-105"
-                : "p-[1px] bg-white/[0.07]",
-              // Animation class on the wrapper element
-              c.isDominant ? "skills-card-dominant" : "skills-card"
-            )}
-          >
-            {/* Inner panel */}
-            <div
-              className={cn(
-                "relative rounded-[22px] p-8 h-full flex flex-col items-start overflow-hidden",
-                c.isDominant
-                  ? "bg-[rgba(8,16,35,0.92)]"
-                  : "bg-[rgba(10,18,32,0.88)]"
-              )}
+      <div className="mx-auto max-w-[1280px] px-6 md:px-10 py-16 md:py-24">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-4 space-y-3">
+            <p className="font-mono text-xs font-medium text-[#1D4ED8]">
+              04 / Capabilities
+            </p>
+            <h2
+              className="font-display font-bold tracking-[-0.025em] text-[#121417]"
+              style={{ fontSize: "clamp(1.85rem, 3.2vw, 2.5rem)" }}
             >
-              {/* Icon */}
+              Technical Skills
+            </h2>
+            <p className="text-sm md:text-base text-[#525760] leading-relaxed">
+              Languages, frameworks, backend protocols, and tools used across full-stack projects.
+            </p>
+          </div>
+
+          <div className="lg:col-span-8 divide-y divide-[rgba(18,20,23,0.10)] border-t border-b border-[rgba(18,20,23,0.10)]">
+            {skillCategories.map((group) => (
               <div
-                className={cn(
-                  "relative z-10 w-12 h-12 rounded-xl flex items-center justify-center mb-6",
-                  "transition-all duration-300",
-                  c.isDominant
-                    ? "bg-cyan-500/20 text-cyan-400 group-hover:bg-cyan-500/30"
-                    : "bg-white/5 text-white/40 group-hover:bg-cyan-500/15 group-hover:text-cyan-400"
-                )}
+                key={group.category}
+                className="py-5 grid grid-cols-1 sm:grid-cols-12 gap-3 items-baseline"
               >
-                <c.icon
-                  size={24}
-                  className="transition-transform duration-300 group-hover:scale-110"
-                />
+                <h3 className="sm:col-span-4 font-mono text-xs font-semibold text-[#525760]">
+                  {group.category}
+                </h3>
+                <div className="sm:col-span-8 flex flex-wrap gap-2">
+                  {group.items.map((skill) => (
+                    <span
+                      key={skill}
+                      className="rounded-md border border-[rgba(18,20,23,0.12)] bg-[#FAF9F5] px-3 py-1.5 font-mono text-xs font-medium text-[#121417]"
+                    >
+                      {skill}
+                    </span>
+                  ))}
+                </div>
               </div>
-
-              {/* Title */}
-              <h3
-                className={cn(
-                  "relative z-10 font-heading text-lg font-black mb-6",
-                  "transition-colors duration-300",
-                  c.isDominant ? "text-white" : "text-white/70 group-hover:text-white"
-                )}
-              >
-                {c.title}
-              </h3>
-
-              {/* Tags */}
-              <div className="relative z-10 flex flex-wrap gap-2 mt-auto">
-                {c.items.map((item) => (
-                  <span
-                    key={item}
-                    className="text-xs px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-white/50 transition-all duration-300 hover:bg-white/10 hover:border-white/20 hover:text-white"
-                  >
-                    {item}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </motion.div>
-        ))}
-      </motion.div>
-    </motion.div>
-  </section>
-);
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
 
 export default Skills;

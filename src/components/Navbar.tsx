@@ -1,29 +1,27 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
-import { MagneticButton } from "@/components/ui/MagneticButton";
+import { Menu, X, FileText } from "lucide-react";
 
 const navLinks = [
-  { label: "About",    href: "#about"    },
-  { label: "Projects", href: "#projects" },
-  { label: "Skills",   href: "#skills"   },
-  { label: "Contact",  href: "#contact"  },
+  { label: "Home", href: "#top" },
+  { label: "Work", href: "#projects" },
+  { label: "About", href: "#about" },
+  { label: "Skills", href: "#skills" },
+  { label: "Contact", href: "#contact" },
 ];
 
 const Navbar = () => {
-  const [active, setActive]       = useState("");
-  const [scrolled, setScrolled]   = useState(false);
+  const [active, setActive] = useState("#top");
+  const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const location  = useLocation();
-  const navigate  = useNavigate();
-  const isHome    = location.pathname === "/";
-  const prefersReducedMotion = useReducedMotion();
-  const { scrollYProgress } = useScroll();
-  const progressScaleX = useSpring(scrollYProgress, { stiffness: 140, damping: 28, mass: 0.2 });
+  const location = useLocation();
+  const navigate = useNavigate();
+  const isHome = location.pathname === "/";
+  const isBlog = location.pathname.startsWith("/blog");
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
-    window.addEventListener("scroll", onScroll);
+    const onScroll = () => setScrolled(window.scrollY > 16);
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
@@ -31,175 +29,188 @@ const Navbar = () => {
     if (!isHome) return;
     const observer = new IntersectionObserver(
       (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) setActive("#" + e.target.id);
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActive(`#${entry.target.id}`);
+          }
         });
       },
-      { threshold: 0.25, rootMargin: "-80px 0px 0px 0px" }
+      { threshold: 0.2, rootMargin: "-80px 0px -45% 0px" }
     );
+
     navLinks.forEach((l) => {
       const el = document.querySelector(l.href);
       if (el) observer.observe(el);
     });
+
     return () => observer.disconnect();
   }, [isHome]);
 
-  // Handle nav link clicks — smooth scroll on home, navigate+scroll from other pages
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
+
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
     setMobileOpen(false);
+
     if (isHome) {
-      // Already on home — just smooth scroll
+      if (href === "#top") {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        setActive("#top");
+        return;
+      }
       const el = document.querySelector(href);
       if (el) el.scrollIntoView({ behavior: "smooth" });
     } else {
-      // Navigate to home then scroll after page loads
       navigate("/");
       setTimeout(() => {
+        if (href === "#top") {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          return;
+        }
         const el = document.querySelector(href);
         if (el) el.scrollIntoView({ behavior: "smooth" });
-      }, 300);
+      }, 80);
     }
   };
 
   return (
-    <motion.nav
-      initial={{ opacity: 0, y: -10 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5, ease: "easeOut" }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-500 ease-out ${
+    <header
+      className={`sticky top-0 z-50 w-full transition-colors duration-200 ${
         scrolled
-          ? "bg-[#020617]/80 backdrop-blur-xl border-b border-white/[0.06] shadow-[0_1px_24px_rgba(0,0,0,0.4)]"
-          : "bg-transparent backdrop-blur-sm"
+          ? "bg-[#FAF9F5]/95 backdrop-blur-md border-b border-[rgba(18,20,23,0.10)]"
+          : "bg-[#FAF9F5]/85 backdrop-blur-sm border-b border-[rgba(18,20,23,0.06)]"
       }`}
     >
-      <motion.div
-        aria-hidden="true"
-        className="absolute top-0 left-0 h-[2px] w-full origin-left bg-gradient-to-r from-cyan-400 via-blue-500 to-cyan-300 shadow-[0_0_18px_rgba(34,211,238,0.55)]"
-        style={{ scaleX: prefersReducedMotion ? 1 : progressScaleX }}
-      />
-      <div className="container mx-auto flex items-center justify-between py-5 px-6">
-
-        {/* Logo */}
-        {/* Logo — always navigates to portfolio homepage */}
+      <nav
+        aria-label="Primary navigation"
+        className="mx-auto flex max-w-[1280px] items-center justify-between px-6 md:px-10 py-4"
+      >
         <Link
           to="/"
-          className="font-heading text-xl font-black bg-gradient-to-r from-cyan-400 to-blue-500 text-transparent bg-clip-text tracking-tighter hover:opacity-80 transition-opacity"
+          onClick={() => setMobileOpen(false)}
+          className="font-display text-lg font-bold tracking-tight text-[#121417] hover:text-[#1D4ED8] transition-colors"
         >
-          PG.
+          Priyanshu Gupta
         </Link>
 
-        {/* Desktop Nav */}
-        <div className="hidden md:flex items-center gap-10">
-          {navLinks.map((l) => (
-            <MagneticButton
-              key={l.href}
-              href={l.href}
-              onClick={(e: React.MouseEvent<HTMLAnchorElement>) => handleNavClick(e, l.href)}
-              className={`relative text-sm font-semibold tracking-wide transition-all duration-300 group pb-0.5 ${
-                isHome && active === l.href
-                  ? "text-white"
-                  : "text-white/40 hover:text-white/80"
-              }`}
-            >
-              {l.label}
-              {isHome && active === l.href ? (
-                <motion.span
-                  layoutId="navbar-indicator"
-                  className="absolute left-0 -bottom-1 h-[1.5px] w-full bg-gradient-to-r from-cyan-400 to-blue-500"
-                  transition={{ type: "spring", stiffness: 300, damping: 30 }}
-                />
-              ) : (
-                <span className="absolute left-0 -bottom-1 h-[1.5px] w-0 bg-gradient-to-r from-cyan-400 to-blue-500 transition-all duration-300 group-hover:w-full" />
-              )}
-            </MagneticButton>
-          ))}
+        {/* Desktop navigation */}
+        <div className="hidden md:flex items-center gap-8">
+          {navLinks.map((link) => {
+            const isActive = isHome && active === link.href;
+            return (
+              <a
+                key={link.href}
+                href={`/${link.href}`}
+                onClick={(e) => handleNavClick(e, link.href)}
+                className={`relative py-1 text-sm font-medium transition-colors ${
+                  isActive
+                    ? "text-[#121417]"
+                    : "text-[#525760] hover:text-[#121417]"
+                }`}
+              >
+                {link.label}
+                {isActive && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-x-0 -bottom-0.5 h-[2px] rounded-full bg-[#1D4ED8]"
+                  />
+                )}
+              </a>
+            );
+          })}
 
-          {/* Blog link */}
-          <MagneticButton
-            href="/blog"
-            className={`relative text-sm font-semibold tracking-wide transition-all duration-300 group pb-0.5 ${
-              location.pathname.startsWith("/blog")
-                ? "text-white"
-                : "text-white/40 hover:text-white/80"
+          <Link
+            to="/blog"
+            className={`relative py-1 text-sm font-medium transition-colors ${
+              isBlog
+                ? "text-[#121417]"
+                : "text-[#525760] hover:text-[#121417]"
             }`}
-            onClick={(e: React.MouseEvent<HTMLAnchorElement>) => {
-              e.preventDefault();
-              navigate("/blog");
-            }}
           >
             Blog
-            {location.pathname.startsWith("/blog") ? (
-              <motion.span
-                layoutId="navbar-indicator"
-                className="absolute left-0 -bottom-1 h-[1.5px] w-full bg-gradient-to-r from-cyan-400 to-blue-500"
-                transition={{ type: "spring", stiffness: 300, damping: 30 }}
+            {isBlog && (
+              <span
+                aria-hidden="true"
+                className="absolute inset-x-0 -bottom-0.5 h-[2px] rounded-full bg-[#1D4ED8]"
               />
-            ) : (
-              <span className="absolute left-0 -bottom-1 h-[1.5px] w-0 bg-gradient-to-r from-cyan-400 to-blue-500 transition-all duration-300 group-hover:w-full" />
             )}
-          </MagneticButton>
+          </Link>
 
-          {/* CTA Button — last position */}
-          <MagneticButton
-            href="/Resume.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="relative px-5 py-2.5 rounded-full text-sm font-bold border border-white/10 text-white/70 hover:text-white hover:border-cyan-500/50 hover:shadow-[0_0_20px_rgba(34,211,238,0.15)] transition-all duration-300 hover:scale-105"
-          >
-            Resume
-          </MagneticButton>
-        </div>
-
-        {/* Mobile Toggle */}
-        <button
-          className="md:hidden text-white/60 hover:text-white transition-colors"
-          onClick={() => setMobileOpen(!mobileOpen)}
-          aria-label="Toggle menu"
-        >
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-            {mobileOpen ? (
-              <path d="M18 6L6 18M6 6l12 12" />
-            ) : (
-              <path d="M3 12h18M3 6h18M3 18h18" />
-            )}
-          </svg>
-        </button>
-      </div>
-
-      {/* Mobile Drawer */}
-      {mobileOpen && (
-        <div className="md:hidden bg-[#020617]/90 backdrop-blur-xl border-t border-white/5 px-6 pb-6 pt-2 space-y-1">
-          {navLinks.map((l) => (
-            <a
-              key={l.href}
-              href={l.href}
-              onClick={(e) => handleNavClick(e, l.href)}
-              className={`block py-3 text-sm font-semibold transition-colors ${
-                isHome && active === l.href ? "text-cyan-400" : "text-white/50 hover:text-white"
-              }`}
-            >
-              {l.label}
-            </a>
-          ))}
           <a
             href="/Resume.pdf"
             target="_blank"
             rel="noopener noreferrer"
-            className="block py-3 text-sm font-bold text-cyan-400 hover:text-cyan-300 transition-colors"
+            className="inline-flex items-center gap-1.5 rounded-md border border-[rgba(18,20,23,0.16)] bg-white px-3.5 py-1.5 text-sm font-medium text-[#121417] hover:border-[#1D4ED8] hover:text-[#1D4ED8] transition-colors"
           >
-            Resume →
+            <FileText className="h-3.5 w-3.5" aria-hidden="true" />
+            Resume
           </a>
-          <Link
-            to="/blog"
-            onClick={() => setMobileOpen(false)}
-            className="block py-3 text-sm font-semibold text-white/50 hover:text-white transition-colors"
-          >
-            Blog
-          </Link>
+        </div>
+
+        {/* Mobile menu toggle */}
+        <button
+          type="button"
+          onClick={() => setMobileOpen((prev) => !prev)}
+          aria-expanded={mobileOpen}
+          aria-controls="mobile-nav-menu"
+          aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+          className="inline-flex md:hidden items-center justify-center rounded-md border border-[rgba(18,20,23,0.14)] bg-white p-2 text-[#121417] hover:border-[#1D4ED8] transition-colors"
+        >
+          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+        </button>
+      </nav>
+
+      {/* Mobile menu drawer */}
+      {mobileOpen && (
+        <div
+          id="mobile-nav-menu"
+          className="md:hidden border-t border-[rgba(18,20,23,0.10)] bg-[#FAF9F5] px-6 py-5"
+        >
+          <div className="flex flex-col gap-3">
+            {navLinks.map((link) => {
+              const isActive = isHome && active === link.href;
+              return (
+                <a
+                  key={link.href}
+                  href={`/${link.href}`}
+                  onClick={(e) => handleNavClick(e, link.href)}
+                  className={`py-1.5 text-sm font-medium transition-colors ${
+                    isActive ? "text-[#1D4ED8]" : "text-[#525760] hover:text-[#121417]"
+                  }`}
+                >
+                  {link.label}
+                </a>
+              );
+            })}
+            <Link
+              to="/blog"
+              onClick={() => setMobileOpen(false)}
+              className={`py-1.5 text-sm font-medium transition-colors ${
+                isBlog ? "text-[#1D4ED8]" : "text-[#525760] hover:text-[#121417]"
+              }`}
+            >
+              Blog
+            </Link>
+            <a
+              href="/Resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setMobileOpen(false)}
+              className="mt-1 inline-flex w-fit items-center gap-1.5 rounded-md border border-[rgba(18,20,23,0.16)] bg-white px-4 py-2 text-sm font-medium text-[#121417] hover:border-[#1D4ED8] hover:text-[#1D4ED8] transition-colors"
+            >
+              <FileText className="h-3.5 w-3.5" aria-hidden="true" />
+              Resume
+            </a>
+          </div>
         </div>
       )}
-    </motion.nav>
+    </header>
   );
 };
 

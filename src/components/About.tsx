@@ -1,29 +1,36 @@
 import { motion, useReducedMotion } from "framer-motion";
-import { PORTFOLIO_STATS } from "@/lib/portfolioStats";
+import {
+  PORTFOLIO_STATS,
+  formatProblemCount,
+  type PortfolioStats,
+} from "@/lib/portfolioStats";
 import { EDITORIAL_EASE, VIEWPORT_ONCE, staggerContainer, fadeUpItem } from "@/lib/animations";
 
-const milestones = [
-  {
-    label: "Education",
-    title: "B.Tech in Computer Science & Engineering",
-    detail:
-      "NIT Jalandhar · Core CS coursework in Data Structures & Algorithms, Operating Systems, DBMS, and Computer Networks.",
-  },
-  {
-    label: "Full-Stack Engineering",
-    title: "Building End-to-End Web Applications",
-    detail:
-      "Shipping full-stack systems with React, TypeScript, Node.js, Express, MongoDB, Socket.IO, and payment workflows.",
-  },
-  {
-    label: "Competitive Programming",
-    title: `${PORTFOLIO_STATS.total.problemsSolved}+ Algorithmic Problems Solved`,
-    detail: `Consistent contest practice across LeetCode (${PORTFOLIO_STATS.leetcode.tier}), Codeforces (${PORTFOLIO_STATS.codeforces.tier}), CodeChef, and AtCoder.`,
-  },
-];
+interface AboutProps {
+  stats?: PortfolioStats;
+}
 
-const About = () => {
+const About = ({ stats = PORTFOLIO_STATS }: AboutProps) => {
   const prefersReducedMotion = useReducedMotion();
+
+  const milestones = [
+    {
+      label: "Education",
+      title: "B.Tech in Computer Science & Engineering",
+      detail: `NIT Jalandhar (CGPA ${stats.education.cgpa}) · Core CS coursework in Data Structures & Algorithms, Operating Systems, DBMS, and Computer Networks.`,
+    },
+    {
+      label: "Full-Stack Engineering",
+      title: "Building End-to-End Web Applications",
+      detail:
+        "Shipping full-stack systems with React, TypeScript, Node.js, Express, MongoDB, Socket.IO, and payment workflows.",
+    },
+    {
+      label: "Competitive Programming",
+      title: `${formatProblemCount(stats.total.problemsSolved)} Algorithmic Problems Solved`,
+      detail: `Consistent contest practice across LeetCode (${stats.leetcode.tier}), Codeforces (${stats.codeforces.tier}), CodeChef, and AtCoder.`,
+    },
+  ];
 
   return (
     <section
@@ -65,10 +72,10 @@ const About = () => {
                 I am a Computer Science undergraduate at NIT Jalandhar focused on full-stack web development, algorithmic problem solving, and practical software engineering.
               </p>
               <p>
-                I learn best by building complete applications—designing backend REST APIs, structuring MongoDB schemas, integrating real-time Socket.IO events or Razorpay workflows, and connecting them to responsive frontend interfaces.
+                I learn best by building complete applications—designing backend REST APIs, structuring MongoDB schemas, integrating real-time Socket.IO events or payment workflows, and connecting them to responsive frontend interfaces.
               </p>
               <p>
-                Alongside product engineering, competitive programming keeps my problem-solving sharp under constraints, with {PORTFOLIO_STATS.total.problemsSolved}+ problems solved and {PORTFOLIO_STATS.consistency.activeDays} active coding days recorded.
+                Alongside product engineering, competitive programming keeps my problem-solving sharp under constraints, with {formatProblemCount(stats.total.problemsSolved)} problems solved and {stats.consistency.activeDays} active coding days recorded.
               </p>
             </motion.div>
 

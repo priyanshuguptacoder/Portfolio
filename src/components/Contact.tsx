@@ -2,16 +2,21 @@ import { motion, useReducedMotion } from "framer-motion";
 import { Mail, ArrowUpRight, Github, Linkedin } from "lucide-react";
 import { trackContactClick } from "@/lib/analytics";
 import { EDITORIAL_EASE, VIEWPORT_ONCE } from "@/lib/animations";
+import { PROFILE_LINKS, type ProfileLinks } from "@/lib/portfolioStats";
 
-const codingProfiles = [
-  { label: "LeetCode", href: "https://leetcode.com/u/invisiblemanfromheart/" },
-  { label: "Codeforces", href: "https://codeforces.com/profile/invisiblemanfromheart" },
-  { label: "CodeChef", href: "https://www.codechef.com/users/invisibleman01" },
-  { label: "AtCoder", href: "https://atcoder.jp/users/priyanshu_01" },
-];
+interface ContactProps {
+  links?: ProfileLinks;
+}
 
-const Contact = () => {
+const Contact = ({ links = PROFILE_LINKS }: ContactProps) => {
   const prefersReducedMotion = useReducedMotion();
+
+  const codingProfiles = [
+    { label: "LeetCode", href: links.leetcode },
+    { label: "Codeforces", href: links.codeforces },
+    { label: "CodeChef", href: links.codechef },
+    { label: "AtCoder", href: links.atcoder },
+  ];
 
   return (
     <section
@@ -69,7 +74,7 @@ const Contact = () => {
                 Send Email
               </a>
               <a
-                href="https://www.linkedin.com/in/priyanshuguptacoder/"
+                href={links.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackContactClick("linkedin")}
@@ -82,7 +87,7 @@ const Contact = () => {
                 LinkedIn
               </a>
               <a
-                href="https://github.com/priyanshuguptacoder"
+                href={links.github}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackContactClick("github")}
@@ -137,7 +142,7 @@ const Contact = () => {
                   </a>
                 ))}
                 <a
-                  href="https://codolio.com/profile/priyanshuguptacoder"
+                  href={links.codolio}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="sm:col-span-2 group inline-flex items-center justify-between rounded-lg border border-[rgba(40,34,23,0.10)] bg-[#FAF9F5] px-4 py-3 font-mono text-xs font-medium text-[#1D1C19] hover:border-[#2457E6]/50 hover:bg-white hover:text-[#2457E6] transition-colors duration-200"

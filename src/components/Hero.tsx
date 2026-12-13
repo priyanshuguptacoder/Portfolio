@@ -1,27 +1,41 @@
 import { motion, useReducedMotion } from "framer-motion";
 import profileImg from "@/assets/profile.jpg";
 import profileWebp from "@/assets/profile.webp";
-import { ArrowRight, Download, Mail, Github, Linkedin, ExternalLink } from "lucide-react";
+import { ArrowRight, Download, Github, Linkedin, ExternalLink } from "lucide-react";
 import { EDITORIAL_EASE } from "@/lib/animations";
-
-const socialLinks = [
-  { label: "GitHub", href: "https://github.com/priyanshuguptacoder" },
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/priyanshuguptacoder/" },
-  { label: "LeetCode", href: "https://leetcode.com/u/invisiblemanfromheart/" },
-  { label: "Codeforces", href: "https://codeforces.com/profile/invisiblemanfromheart" },
-  { label: "CodeChef", href: "https://www.codechef.com/users/invisibleman01" },
-  { label: "AtCoder", href: "https://atcoder.jp/users/priyanshu_01" },
-  { label: "Codolio", href: "https://codolio.com/profile/priyanshuguptacoder" },
-];
+import {
+  PORTFOLIO_STATS,
+  PROFILE_LINKS,
+  formatProblemCountFormatted,
+  type PortfolioStats,
+  type ProfileLinks,
+} from "@/lib/portfolioStats";
 
 const headlineLines = [
-  "I build useful software",
+  "I build full-stack applications",
   "and solve challenging",
-  "engineering problems.",
+  "algorithmic problems.",
 ];
 
-const Hero = () => {
+interface HeroProps {
+  stats?: PortfolioStats;
+  links?: ProfileLinks;
+}
+
+const Hero = ({ stats = PORTFOLIO_STATS, links = PROFILE_LINKS }: HeroProps) => {
   const prefersReducedMotion = useReducedMotion();
+
+  const topPercentClean = `${Number.parseFloat(stats.leetcode.topPercentage)}%`;
+
+  const socialLinks = [
+    { label: "GitHub", href: links.github },
+    { label: "LinkedIn", href: links.linkedin },
+    { label: "LeetCode", href: links.leetcode },
+    { label: "Codeforces", href: links.codeforces },
+    { label: "CodeChef", href: links.codechef },
+    { label: "AtCoder", href: links.atcoder },
+    { label: "Codolio", href: links.codolio },
+  ];
 
   return (
     <motion.section
@@ -36,28 +50,22 @@ const Hero = () => {
           {/* Left column */}
           <div className="lg:col-span-7 space-y-6">
             {/* Identity metadata */}
-            <motion.div
+            <motion.p
               initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, delay: 0.08, ease: EDITORIAL_EASE }}
-              className="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-xs md:text-[13px] text-[#525760]"
+              className="font-mono text-xs md:text-[13px] text-[#525760]"
             >
-              <span className="font-semibold text-[#121417]">Priyanshu Gupta</span>
-              <span aria-hidden="true">/</span>
-              <span>CSE Student @ NIT Jalandhar</span>
-              <span aria-hidden="true">·</span>
-              <span>Full-Stack Developer</span>
-              <span aria-hidden="true">·</span>
-              <span>Competitive Programmer</span>
-            </motion.div>
+              CSE undergraduate · NIT Jalandhar · Class of {stats.education.graduationYear}
+            </motion.p>
 
-            {/* Line-by-line headline reveal */}
+            {/* Balanced 3-line display headline */}
             <h1
-              className="font-display font-bold tracking-[-0.035em] text-[#121417] leading-[1.03]"
-              style={{ fontSize: "clamp(2.5rem, 4.9vw, 4.75rem)" }}
+              className="font-display font-bold tracking-[-0.03em] text-[#121417] leading-[1.06] [text-wrap:balance]"
+              style={{ fontSize: "clamp(1.95rem, 3.1vw, 3rem)" }}
             >
               {headlineLines.map((line, i) => (
-                <span key={line} className="block overflow-hidden pb-1">
+                <span key={line} className="block overflow-hidden pb-0.5">
                   <motion.span
                     className="block"
                     initial={prefersReducedMotion ? false : { opacity: 0, y: "100%" }}
@@ -74,17 +82,18 @@ const Hero = () => {
               ))}
             </h1>
 
-            {/* Supporting description */}
+            {/* Supporting description derived from central stats */}
             <motion.p
               initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.42, ease: EDITORIAL_EASE }}
               className="max-w-[58ch] text-base md:text-lg leading-relaxed text-[#525760]"
             >
-              Focused on full-stack engineering, algorithmic problem solving and creating applications that solve practical problems.
+              LeetCode {stats.leetcode.tier} (top {topPercentClean}), Codeforces {stats.codeforces.tier},{" "}
+              {formatProblemCountFormatted(stats.total.problemsSolved)} problems solved. Seeking software engineering internships.
             </motion.p>
 
-            {/* Staggered CTAs */}
+            {/* Primary & Secondary CTAs */}
             <motion.div
               initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
@@ -109,14 +118,6 @@ const Hero = () => {
               >
                 <Download className="h-4 w-4" aria-hidden="true" />
                 Download Resume
-              </a>
-
-              <a
-                href="#contact"
-                className="inline-flex items-center gap-2 rounded-md px-4 py-2.5 text-sm font-medium text-[#525760] hover:text-[#121417] transition-colors"
-              >
-                <Mail className="h-4 w-4" aria-hidden="true" />
-                Contact Me
               </a>
             </motion.div>
 
@@ -151,7 +152,7 @@ const Hero = () => {
             </motion.div>
           </div>
 
-          {/* Right column: Masked clip-path portrait reveal */}
+          {/* Right column: Unchanged portrait */}
           <div className="lg:col-span-5 flex justify-center lg:justify-end">
             <motion.div
               initial={

@@ -86,3 +86,40 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Syntax highlighting for dark editorial code blocks */
+.hljs {
+  color: #E6EDF3;
+}
+.hljs-comment,
+.hljs-quote {
+  color: #8B949E;
+  font-style: italic;
+}
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-subst {
+  color: #FF7B72;
+}
+.hljs-number,
+.hljs-literal,
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag .hljs-attr {
+  color: #79C0FF;
+}
+.hljs-string,
+.hljs-doctag {
+  color: #A5D6FF;
+}
+.hljs-title,
+.hljs-section,
+.hljs-selector-id {
+  color: #D2A8FF;
+}
+.hljs-type,
+.hljs-built_in,
+.hljs-class .hljs-title {
+  color: #FFA657;
+}
+

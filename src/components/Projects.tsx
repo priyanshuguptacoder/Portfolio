@@ -84,16 +84,16 @@ const projects: ProjectItem[] = [
     problem:
       "Students spend excessive hours condensing scattered lecture materials into concise, exam-ready revision summaries.",
     solution:
-      "Built a responsive study platform backed by Express REST APIs, Google Gemini AI, MongoDB indexing, and Razorpay integration.",
+      "Built a responsive study platform backed by Express REST APIs, Google Gemini AI, MongoDB indexing, and Stripe credit checkout.",
     decision:
       "Separated AI note synthesis workflows from the reading layout so exam notes, Mermaid diagrams, charts, and PDF exports remain predictable across viewports.",
     features: [
       "Google Gemini AI exam & project note generation",
       "Interactive visualizations & Mermaid diagrams",
       "Downloadable PDF exports & notes history",
-      "Credit-based generation with Razorpay checkout",
+      "Credit-based generation with Stripe checkout",
     ],
-    tech: ["React", "Node.js", "Express", "MongoDB", "Gemini API", "Razorpay", "Tailwind CSS"],
+    tech: ["React", "Node.js", "Express", "MongoDB", "Gemini API", "Firebase", "Stripe", "Mermaid"],
     github: "https://github.com/priyanshuguptacoder/ExamNotesAI",
     live: "https://prepmind-ai-xpzl.onrender.com/",
     image: prepmindImg,

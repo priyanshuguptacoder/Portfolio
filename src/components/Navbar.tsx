@@ -1,18 +1,21 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
 import { Menu, X, FileText } from "lucide-react";
 
-const navLinks = [
-  { label: "Home", href: "#top" },
-  { label: "Work", href: "#projects" },
-  { label: "About", href: "#about" },
-  { label: "Skills", href: "#skills" },
-  { label: "Contact", href: "#contact" },
+type NavItemId = "home" | "work" | "about" | "skills" | "blog" | "contact";
+
+const SECTION_TO_NAV: ReadonlyArray<{ sectionId: string; navId: NavItemId }> = [
+  { sectionId: "top", navId: "home" },
+  { sectionId: "competitive-programming", navId: "home" },
+  { sectionId: "projects", navId: "work" },
+  { sectionId: "about", navId: "about" },
+  { sectionId: "skills", navId: "skills" },
+  { sectionId: "contact", navId: "contact" },
 ];
 
 const Navbar = () => {
-  const [active, setActive] = useState("#top");
+  const [activeNav, setActiveNav] = useState<NavItemId>("home");
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const location = useLocation();
@@ -21,33 +24,51 @@ const Navbar = () => {
   const isBlog = location.pathname.startsWith("/blog");
   const prefersReducedMotion = useReducedMotion();
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 16);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  const updateScrollSpy = useCallback(() => {
+    setScrolled(window.scrollY > 16);
 
-  useEffect(() => {
     if (!isHome) return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActive(`#${entry.target.id}`);
-          }
-        });
-      },
-      { threshold: 0.2, rootMargin: "-80px 0px -45% 0px" }
-    );
 
-    navLinks.forEach((l) => {
-      const el = document.querySelector(l.href);
-      if (el) observer.observe(el);
-    });
+    const nearBottom =
+      window.innerHeight + window.scrollY >=
+      document.documentElement.scrollHeight - 24;
+    if (nearBottom && document.getElementById("contact")) {
+      setActiveNav("contact");
+      return;
+    }
 
-    return () => observer.disconnect();
+    const triggerOffset = 140;
+    let current: NavItemId = "home";
+
+    for (const entry of SECTION_TO_NAV) {
+      const el = document.getElementById(entry.sectionId);
+      if (!el) continue;
+      if (el.getBoundingClientRect().top <= triggerOffset) {
+        current = entry.navId;
+      }
+    }
+
+    setActiveNav(current);
   }, [isHome]);
+
+  useEffect(() => {
+    if (isBlog) {
+      setActiveNav("blog");
+    } else if (isHome) {
+      if (location.hash === "#projects") setActiveNav("work");
+      else if (location.hash === "#about") setActiveNav("about");
+      else if (location.hash === "#skills") setActiveNav("skills");
+      else if (location.hash === "#contact") setActiveNav("contact");
+      else updateScrollSpy();
+    }
+
+    window.addEventListener("scroll", updateScrollSpy, { passive: true });
+    window.addEventListener("resize", updateScrollSpy, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", updateScrollSpy);
+      window.removeEventListener("resize", updateScrollSpy);
+    };
+  }, [isBlog, isHome, location.hash, updateScrollSpy]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -57,20 +78,24 @@ const Navbar = () => {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 
-  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+  const handleSectionClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    href: string,
+    navId: NavItemId
+  ) => {
     e.preventDefault();
     setMobileOpen(false);
+    setActiveNav(navId);
 
     if (isHome) {
       if (href === "#top") {
         window.scrollTo({ top: 0, behavior: "smooth" });
-        setActive("#top");
         return;
       }
       const el = document.querySelector(href);
       if (el) el.scrollIntoView({ behavior: "smooth" });
     } else {
-      navigate("/");
+      navigate(`/${href}`);
       setTimeout(() => {
         if (href === "#top") {
           window.scrollTo({ top: 0, behavior: "smooth" });
@@ -81,6 +106,21 @@ const Navbar = () => {
       }, 80);
     }
   };
+
+  const orderedItems = [
+    { id: "home" as const, label: "Home", type: "anchor" as const, href: "#top" },
+    { id: "work" as const, label: "Work", type: "anchor" as const, href: "#projects" },
+    { id: "about" as const, label: "About", type: "anchor" as const, href: "#about" },
+    { id: "skills" as const, label: "Skills", type: "anchor" as const, href: "#skills" },
+    { id: "blog" as const, label: "Blog", type: "route" as const, to: "/blog" },
+    { id: "contact" as const, label: "Contact", type: "anchor" as const, href: "#contact" },
+  ];
+
+  const resolvedActive: NavItemId | null = isBlog
+    ? "blog"
+    : isHome
+      ? activeNav
+      : null;
 
   return (
     <header
@@ -96,28 +136,57 @@ const Navbar = () => {
       >
         <Link
           to="/"
-          onClick={() => setMobileOpen(false)}
+          onClick={() => {
+            setMobileOpen(false);
+            setActiveNav("home");
+          }}
           className="font-display text-base md:text-lg font-bold tracking-tight text-[#1D1C19] hover:text-[#2457E6] transition-colors"
         >
           Priyanshu Gupta
         </Link>
 
-        {/* Desktop navigation */}
+        {/* Desktop navigation: 1. Home 2. Work 3. About 4. Skills 5. Blog 6. Contact 7. Resume */}
         <div className="hidden md:flex items-center gap-7">
-          {navLinks.map((link) => {
-            const isActive = isHome && active === link.href;
+          {orderedItems.map((item) => {
+            const isActive = resolvedActive === item.id;
+            if (item.type === "route") {
+              return (
+                <Link
+                  key={item.id}
+                  to={item.to}
+                  aria-current={isActive ? "page" : undefined}
+                  className={`relative py-1 text-sm font-medium transition-colors ${
+                    isActive
+                      ? "text-[#1D1C19]"
+                      : "text-[#68645D] hover:text-[#1D1C19]"
+                  }`}
+                >
+                  {item.label}
+                  {isActive && (
+                    <motion.span
+                      layoutId={prefersReducedMotion ? undefined : "nav-active-underline"}
+                      transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                      aria-hidden="true"
+                      className="absolute inset-x-0 -bottom-0.5 h-[2px] rounded-full bg-[#2457E6]"
+                    />
+                  )}
+                </Link>
+              );
+            }
+
             return (
               <a
-                key={link.href}
-                href={`/${link.href}`}
-                onClick={(e) => handleNavClick(e, link.href)}
+                key={item.id}
+                href={`/${item.href}`}
+                onClick={(e) => handleSectionClick(e, item.href, item.id)}
+                aria-current={isActive ? "true" : undefined}
                 className={`relative py-1 text-sm font-medium transition-colors ${
                   isActive
                     ? "text-[#1D1C19]"
                     : "text-[#68645D] hover:text-[#1D1C19]"
                 }`}
               >
-                {link.label}
+                {item.label}
                 {isActive && (
                   <motion.span
                     layoutId={prefersReducedMotion ? undefined : "nav-active-underline"}
@@ -129,23 +198,6 @@ const Navbar = () => {
               </a>
             );
           })}
-
-          <Link
-            to="/blog"
-            className={`relative py-1 text-sm font-medium transition-colors ${
-              isBlog
-                ? "text-[#1D1C19]"
-                : "text-[#68645D] hover:text-[#1D1C19]"
-            }`}
-          >
-            Blog
-            {isBlog && (
-              <span
-                aria-hidden="true"
-                className="absolute inset-x-0 -bottom-0.5 h-[2px] rounded-full bg-[#2457E6]"
-              />
-            )}
-          </Link>
 
           <a
             href="/Resume.pdf"
@@ -171,37 +223,43 @@ const Navbar = () => {
         </button>
       </nav>
 
-      {/* Mobile menu drawer */}
+      {/* Mobile menu drawer: identical 1-7 order */}
       {mobileOpen && (
         <div
           id="mobile-nav-menu"
           className="md:hidden border-t border-[rgba(40,34,23,0.12)] bg-[#FAF9F5] px-6 py-5"
         >
           <div className="flex flex-col gap-3">
-            {navLinks.map((link) => {
-              const isActive = isHome && active === link.href;
+            {orderedItems.map((item) => {
+              const isActive = resolvedActive === item.id;
+              if (item.type === "route") {
+                return (
+                  <Link
+                    key={item.id}
+                    to={item.to}
+                    onClick={() => setMobileOpen(false)}
+                    className={`py-1.5 text-sm font-medium transition-colors ${
+                      isActive ? "text-[#2457E6]" : "text-[#68645D] hover:text-[#1D1C19]"
+                    }`}
+                  >
+                    {item.label}
+                  </Link>
+                );
+              }
               return (
                 <a
-                  key={link.href}
-                  href={`/${link.href}`}
-                  onClick={(e) => handleNavClick(e, link.href)}
+                  key={item.id}
+                  href={`/${item.href}`}
+                  onClick={(e) => handleSectionClick(e, item.href, item.id)}
                   className={`py-1.5 text-sm font-medium transition-colors ${
                     isActive ? "text-[#2457E6]" : "text-[#68645D] hover:text-[#1D1C19]"
                   }`}
                 >
-                  {link.label}
+                  {item.label}
                 </a>
               );
             })}
-            <Link
-              to="/blog"
-              onClick={() => setMobileOpen(false)}
-              className={`py-1.5 text-sm font-medium transition-colors ${
-                isBlog ? "text-[#2457E6]" : "text-[#68645D] hover:text-[#1D1C19]"
-              }`}
-            >
-              Blog
-            </Link>
+
             <a
               href="/Resume.pdf"
               target="_blank"

@@ -1,7 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useInView, useReducedMotion } from "framer-motion";
-import { ArrowUpRight, Flame, CalendarCheck2, Trophy, Award, Code2 } from "lucide-react";
-import { PORTFOLIO_STATS } from "@/lib/portfolioStats";
+import { ArrowUpRight, Flame, Trophy, Award, Code2 } from "lucide-react";
+import {
+  PORTFOLIO_STATS,
+  PROFILE_LINKS,
+  formatCodeChefTier,
+  type PortfolioStats,
+  type ProfileLinks,
+} from "@/lib/portfolioStats";
 import { EDITORIAL_EASE, VIEWPORT_ONCE, staggerContainer, fadeUpItem } from "@/lib/animations";
 
 interface AnimatedCounterProps {
@@ -47,8 +53,17 @@ const AnimatedCounter = ({ target, suffix = "" }: AnimatedCounterProps) => {
   );
 };
 
-const CompetitiveProgramming = () => {
+interface CompetitiveProgrammingProps {
+  stats?: PortfolioStats;
+  links?: ProfileLinks;
+}
+
+const CompetitiveProgramming = ({
+  stats = PORTFOLIO_STATS,
+  links = PROFILE_LINKS,
+}: CompetitiveProgrammingProps) => {
   const prefersReducedMotion = useReducedMotion();
+  const codechefTier = formatCodeChefTier(stats.codechef.starCount);
 
   return (
     <section
@@ -82,7 +97,7 @@ const CompetitiveProgramming = () => {
 
           <div className="lg:col-span-5 flex lg:justify-end">
             <a
-              href="https://codolio.com/profile/priyanshuguptacoder"
+              href={links.codolio}
               target="_blank"
               rel="noopener noreferrer"
               className="group inline-flex items-center gap-2 font-mono text-xs text-[#1D1C19] border border-[rgba(40,34,23,0.12)] bg-[#FAF9F5] rounded-lg px-4 py-2.5 hover:border-[#2457E6] hover:text-[#2457E6] transition-colors"
@@ -102,43 +117,30 @@ const CompetitiveProgramming = () => {
           transition={{ duration: 0.55, ease: EDITORIAL_EASE }}
           className="rounded-xl border border-[rgba(18,20,23,0.10)] bg-[#FAF9F5] p-6 md:p-8"
         >
-          <div className="grid grid-cols-1 gap-8 md:grid-cols-3 lg:grid-cols-12 md:gap-0 md:divide-x md:divide-[rgba(18,20,23,0.10)] items-center">
-            <div className="md:pr-6 lg:col-span-5 lg:pr-8">
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-12 md:gap-0 md:divide-x md:divide-[rgba(18,20,23,0.10)] items-center">
+            <div className="md:col-span-7 md:pr-8">
               <div className="flex items-center gap-2 font-mono text-xs text-[#2457E6]">
                 <Code2 className="h-4 w-4" aria-hidden="true" />
                 <span>Total Problems Solved</span>
               </div>
               <p className="mt-2 font-display text-4xl md:text-5xl font-extrabold tabular-nums tracking-tight text-[#121417]">
-                <AnimatedCounter target={PORTFOLIO_STATS.total.problemsSolved} suffix="+" />
+                <AnimatedCounter target={stats.total.problemsSolved} suffix="+" />
               </p>
               <p className="mt-2 text-sm text-[#525760]">
                 Data structures, algorithms, and timed contest problems solved across platforms.
               </p>
             </div>
 
-            <div className="md:px-6 lg:col-span-3 lg:px-8">
+            <div className="md:col-span-5 md:pl-8">
               <div className="flex items-center gap-2 font-mono text-xs text-[#525760]">
                 <Flame className="h-4 w-4 text-[#2457E6]" aria-hidden="true" />
                 <span>Coding Streak</span>
               </div>
               <p className="mt-2 font-display text-3xl md:text-4xl font-bold tabular-nums tracking-tight text-[#121417] whitespace-nowrap">
-                <AnimatedCounter target={PORTFOLIO_STATS.consistency.streak} suffix=" Days" />
+                <AnimatedCounter target={stats.consistency.streak} suffix=" Days" />
               </p>
               <p className="mt-1.5 font-mono text-xs text-[#525760]">
-                {PORTFOLIO_STATS.consistency.streak}-day coding streak
-              </p>
-            </div>
-
-            <div className="md:pl-6 lg:col-span-4 lg:pl-8">
-              <div className="flex items-center gap-2 font-mono text-xs text-[#525760]">
-                <CalendarCheck2 className="h-4 w-4 text-[#2457E6]" aria-hidden="true" />
-                <span>Active Coding Days</span>
-              </div>
-              <p className="mt-2 font-display text-3xl md:text-4xl font-bold tabular-nums tracking-tight text-[#121417] whitespace-nowrap">
-                <AnimatedCounter target={PORTFOLIO_STATS.consistency.activeDays} suffix=" Days" />
-              </p>
-              <p className="mt-1.5 font-mono text-xs text-[#525760]">
-                Consistent daily practice recorded
+                As of {stats.consistency.asOf}
               </p>
             </div>
           </div>
@@ -155,7 +157,7 @@ const CompetitiveProgramming = () => {
           {/* LeetCode */}
           <motion.a
             variants={prefersReducedMotion ? undefined : fadeUpItem}
-            href="https://leetcode.com/u/invisiblemanfromheart/"
+            href={links.leetcode}
             target="_blank"
             rel="noopener noreferrer"
             className="group relative flex flex-col justify-between rounded-xl border border-[rgba(18,20,23,0.12)] bg-[#FAF9F5] p-6 md:p-7 hover:bg-white hover:border-[#B45309]/50 hover:scale-[1.01] transition-all duration-200"
@@ -172,7 +174,7 @@ const CompetitiveProgramming = () => {
                 </div>
                 <span className="inline-flex items-center gap-1.5 rounded-md border border-amber-700/25 bg-amber-50 px-3 py-1 font-mono text-xs font-semibold text-amber-900">
                   <Trophy className="h-3.5 w-3.5 text-amber-700" aria-hidden="true" />
-                  {PORTFOLIO_STATS.leetcode.tier}
+                  {stats.leetcode.tier}
                 </span>
               </div>
 
@@ -180,26 +182,26 @@ const CompetitiveProgramming = () => {
                 <div>
                   <span className="font-mono text-xs text-[#525760] block">Rating</span>
                   <span className="font-display text-4xl font-extrabold tabular-nums text-[#121417]">
-                    <AnimatedCounter target={PORTFOLIO_STATS.leetcode.rating} />
+                    <AnimatedCounter target={stats.leetcode.rating} />
                   </span>
                 </div>
                 <div>
                   <span className="font-mono text-xs text-[#525760] block">Problems Solved</span>
                   <span className="font-display text-2xl font-bold tabular-nums text-[#121417]">
-                    <AnimatedCounter target={PORTFOLIO_STATS.leetcode.problemsSolved} suffix="+" />
+                    <AnimatedCounter target={stats.leetcode.problemsSolved} suffix="+" />
                   </span>
                 </div>
                 <div>
                   <span className="font-mono text-xs text-[#525760] block">Contest Standing</span>
                   <span className="font-mono text-sm font-semibold text-amber-900">
-                    Top {PORTFOLIO_STATS.leetcode.topPercentage}
+                    Top {stats.leetcode.topPercentage}
                   </span>
                 </div>
               </div>
             </div>
 
             <div className="mt-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 font-mono text-xs text-[#525760]">
-              <span className="truncate">@invisiblemanfromheart</span>
+              <span className="truncate">@{stats.leetcode.handle}</span>
               <span className="inline-flex items-center gap-1 whitespace-nowrap shrink-0 font-medium text-[#121417] group-hover:text-[#2457E6] transition-colors">
                 View Profile
                 <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
@@ -210,7 +212,7 @@ const CompetitiveProgramming = () => {
           {/* Codeforces */}
           <motion.a
             variants={prefersReducedMotion ? undefined : fadeUpItem}
-            href="https://codeforces.com/profile/invisiblemanfromheart"
+            href={links.codeforces}
             target="_blank"
             rel="noopener noreferrer"
             className="group relative flex flex-col justify-between rounded-xl border border-[rgba(18,20,23,0.12)] bg-[#FAF9F5] p-6 md:p-7 hover:bg-white hover:border-[#0369A1]/50 hover:scale-[1.01] transition-all duration-200"
@@ -227,7 +229,7 @@ const CompetitiveProgramming = () => {
                 </div>
                 <span className="inline-flex items-center gap-1.5 rounded-md border border-cyan-700/25 bg-cyan-50 px-3 py-1 font-mono text-xs font-semibold text-cyan-900">
                   <Award className="h-3.5 w-3.5 text-cyan-700" aria-hidden="true" />
-                  {PORTFOLIO_STATS.codeforces.tier}
+                  {stats.codeforces.tier}
                 </span>
               </div>
 
@@ -235,20 +237,20 @@ const CompetitiveProgramming = () => {
                 <div>
                   <span className="font-mono text-xs text-[#525760] block">Rating</span>
                   <span className="font-display text-4xl font-extrabold tabular-nums text-[#121417]">
-                    <AnimatedCounter target={PORTFOLIO_STATS.codeforces.rating} />
+                    <AnimatedCounter target={stats.codeforces.rating} />
                   </span>
                 </div>
                 <div>
                   <span className="font-mono text-xs text-[#525760] block">Problems Solved</span>
                   <span className="font-display text-2xl font-bold tabular-nums text-[#121417]">
-                    <AnimatedCounter target={PORTFOLIO_STATS.codeforces.problemsSolved} suffix="+" />
+                    <AnimatedCounter target={stats.codeforces.problemsSolved} suffix="+" />
                   </span>
                 </div>
               </div>
             </div>
 
             <div className="mt-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 font-mono text-xs text-[#525760]">
-              <span className="truncate">@invisiblemanfromheart</span>
+              <span className="truncate">@{stats.codeforces.handle}</span>
               <span className="inline-flex items-center gap-1 whitespace-nowrap shrink-0 font-medium text-[#121417] group-hover:text-[#2457E6] transition-colors">
                 View Profile
                 <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
@@ -259,7 +261,7 @@ const CompetitiveProgramming = () => {
           {/* CodeChef */}
           <motion.a
             variants={prefersReducedMotion ? undefined : fadeUpItem}
-            href="https://www.codechef.com/users/invisibleman01"
+            href={links.codechef}
             target="_blank"
             rel="noopener noreferrer"
             className="group relative flex flex-col justify-between rounded-xl border border-[rgba(18,20,23,0.12)] bg-[#FAF9F5] p-6 md:p-7 hover:bg-white hover:border-[#6D28D9]/45 hover:scale-[1.01] transition-all duration-200"
@@ -275,7 +277,7 @@ const CompetitiveProgramming = () => {
                   </h3>
                 </div>
                 <span className="inline-flex items-center gap-1.5 rounded-md border border-violet-700/25 bg-violet-50 px-3 py-1 font-mono text-xs font-semibold text-violet-900">
-                  {PORTFOLIO_STATS.codechef.tier}
+                  {codechefTier}
                 </span>
               </div>
 
@@ -283,17 +285,17 @@ const CompetitiveProgramming = () => {
                 <div>
                   <span className="font-mono text-xs text-[#525760] block">Rating</span>
                   <span className="font-display text-4xl font-extrabold tabular-nums text-[#121417]">
-                    <AnimatedCounter target={PORTFOLIO_STATS.codechef.rating} />
+                    <AnimatedCounter target={stats.codechef.rating} />
                   </span>
                 </div>
                 <p className="max-w-[30ch] text-xs md:text-sm text-[#525760] leading-relaxed">
-                  Three-star rated competitive programming achievement on CodeChef.
+                  {codechefTier} rated competitive programming achievement on CodeChef.
                 </p>
               </div>
             </div>
 
             <div className="mt-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 font-mono text-xs text-[#525760]">
-              <span className="truncate">@invisibleman01</span>
+              <span className="truncate">@{stats.codechef.handle}</span>
               <span className="inline-flex items-center gap-1 whitespace-nowrap shrink-0 font-medium text-[#121417] group-hover:text-[#2457E6] transition-colors">
                 View Profile
                 <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
@@ -304,7 +306,7 @@ const CompetitiveProgramming = () => {
           {/* AtCoder */}
           <motion.a
             variants={prefersReducedMotion ? undefined : fadeUpItem}
-            href="https://atcoder.jp/users/priyanshu_01"
+            href={links.atcoder}
             target="_blank"
             rel="noopener noreferrer"
             className="group relative flex flex-col justify-between rounded-xl border border-[rgba(18,20,23,0.12)] bg-[#FAF9F5] p-6 md:p-7 hover:bg-white hover:border-[#15803D]/45 hover:scale-[1.01] transition-all duration-200"
@@ -320,7 +322,7 @@ const CompetitiveProgramming = () => {
                   </h3>
                 </div>
                 <span className="inline-flex items-center gap-1.5 rounded-md border border-emerald-700/25 bg-emerald-50 px-3 py-1 font-mono text-xs font-semibold text-emerald-900">
-                  {PORTFOLIO_STATS.atcoder.tier}
+                  {stats.atcoder.tier}
                 </span>
               </div>
 
@@ -328,70 +330,23 @@ const CompetitiveProgramming = () => {
                 <div>
                   <span className="font-mono text-xs text-[#525760] block">Rating</span>
                   <span className="font-display text-4xl font-extrabold tabular-nums text-[#121417]">
-                    <AnimatedCounter target={PORTFOLIO_STATS.atcoder.rating} />
+                    <AnimatedCounter target={stats.atcoder.rating} />
                   </span>
                 </div>
                 <p className="max-w-[30ch] text-xs md:text-sm text-[#525760] leading-relaxed">
-                  Green tier competitor participating in AtCoder rated contests.
+                  {stats.atcoder.tier} tier competitor participating in AtCoder rated contests.
                 </p>
               </div>
             </div>
 
             <div className="mt-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 font-mono text-xs text-[#525760]">
-              <span className="truncate">@priyanshu_01</span>
+              <span className="truncate">@{stats.atcoder.handle}</span>
               <span className="inline-flex items-center gap-1 whitespace-nowrap shrink-0 font-medium text-[#121417] group-hover:text-[#2457E6] transition-colors">
                 View Profile
                 <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
               </span>
             </div>
           </motion.a>
-        </motion.div>
-
-        {/* 04. Consistency & Problem Solving */}
-        <motion.div
-          initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={VIEWPORT_ONCE}
-          transition={{ duration: 0.55, ease: EDITORIAL_EASE }}
-          className="rounded-xl border border-[rgba(18,20,23,0.10)] bg-[#E8E5DD]/55 p-6 md:p-8"
-        >
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-center">
-            <div className="lg:col-span-4 space-y-1.5">
-              <h3 className="font-display text-xl font-bold text-[#121417]">
-                Consistency &amp; Problem Solving
-              </h3>
-              <p className="text-sm text-[#525760]">
-                Sustained algorithmic practice and recorded contest milestones.
-              </p>
-            </div>
-
-            <dl className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 font-mono text-xs">
-              <div className="rounded-lg border border-[rgba(18,20,23,0.08)] bg-white p-4">
-                <dt className="text-[#525760]">Combined Volume</dt>
-                <dd className="mt-1.5 text-base font-bold text-[#121417] tabular-nums">
-                  {PORTFOLIO_STATS.total.problemsSolved}+ solved
-                </dd>
-              </div>
-              <div className="rounded-lg border border-[rgba(18,20,23,0.08)] bg-white p-4">
-                <dt className="text-[#525760]">Daily Streak</dt>
-                <dd className="mt-1.5 text-base font-bold text-[#121417] tabular-nums">
-                  {PORTFOLIO_STATS.consistency.streak} days
-                </dd>
-              </div>
-              <div className="rounded-lg border border-[rgba(18,20,23,0.08)] bg-white p-4">
-                <dt className="text-[#525760]">Active Days</dt>
-                <dd className="mt-1.5 text-base font-bold text-[#121417] tabular-nums">
-                  {PORTFOLIO_STATS.consistency.activeDays} days
-                </dd>
-              </div>
-              <div className="rounded-lg border border-[rgba(18,20,23,0.08)] bg-white p-4">
-                <dt className="text-[#525760]">Highest Contest Tier</dt>
-                <dd className="mt-1.5 text-base font-bold text-[#2457E6] tabular-nums">
-                  {PORTFOLIO_STATS.leetcode.tier} ({PORTFOLIO_STATS.leetcode.rating})
-                </dd>
-              </div>
-            </dl>
-          </div>
         </motion.div>
       </div>
     </section>

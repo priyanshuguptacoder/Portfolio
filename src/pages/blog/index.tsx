@@ -41,14 +41,26 @@ const BlogListPage = ({ stats = PORTFOLIO_STATS }: BlogListPageProps) => {
   const archivedTutorials = blogs.filter((b) => b.archive === true);
 
   useEffect(() => {
-    document.title = "Writing & Engineering Journal | Priyanshu Gupta";
+    const blogTitle = "Writing & Engineering Journal | Priyanshu Gupta";
+    const blogDesc = `Insights from competitive programming (${formatProblemCountFormatted(stats.total.problemsSolved)} problems solved, LeetCode ${stats.leetcode.tier} ${formatRatingWithCommas(stats.leetcode.rating)}, Codeforces ${stats.codeforces.tier} ${formatRatingWithCommas(stats.codeforces.rating)}), full-stack engineering case studies, and DSA guides.`;
+    const canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
+
+    document.title = blogTitle;
+    if (canonical) canonical.setAttribute("href", "https://www.priyanshuguptaportfolio.online/blog");
+
     const meta = document.querySelector('meta[name="description"]');
-    if (meta) {
-      meta.setAttribute(
-        "content",
-        `Insights from competitive programming (${formatProblemCountFormatted(stats.total.problemsSolved)} problems solved, LeetCode ${stats.leetcode.tier} ${formatRatingWithCommas(stats.leetcode.rating)}, Codeforces ${stats.codeforces.tier} ${formatRatingWithCommas(stats.codeforces.rating)}), full-stack engineering case studies, and DSA guides.`
-      );
-    }
+    if (meta) meta.setAttribute("content", blogDesc);
+
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) ogTitle.setAttribute("content", blogTitle);
+    const ogDesc = document.querySelector('meta[property="og:description"]');
+    if (ogDesc) ogDesc.setAttribute("content", blogDesc);
+    const ogUrl = document.querySelector('meta[property="og:url"]');
+    if (ogUrl) ogUrl.setAttribute("content", "https://www.priyanshuguptaportfolio.online/blog");
+
+    return () => {
+      if (canonical) canonical.setAttribute("href", "https://www.priyanshuguptaportfolio.online/");
+    };
   }, [stats]);
 
   return (

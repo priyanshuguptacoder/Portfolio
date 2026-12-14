@@ -112,7 +112,7 @@ Quality means writing clean, bug-resistant code, verifying time and space comple
     subtitle: "My approach to contest preparation, problem selection, upsolving and developing stronger algorithmic problem-solving skills.",
     description:
       `What reaching a ${lcRatingComma} LeetCode rating (${stats.leetcode.tier}) with ${formatProblemCount(stats.leetcode.problemsSolved)} solved problems taught me about contest pacing, problem selection, debugging, and disciplined upsolving.`,
-    seoTitle: `From LeetCode Practice to ${stats.leetcode.tier} (${lcRatingComma} Rating) | Priyanshu Gupta`,
+    seoTitle: `From LeetCode Practice to ${stats.leetcode.tier} (${lcRatingComma} Rating)`,
     metaDescription:
       `How deliberate problem selection, contest time allocation, and systematic upsolving support reaching LeetCode ${stats.leetcode.tier} (${lcRatingComma} rating) across ${formatProblemCount(stats.leetcode.problemsSolved)} solved problems.`,
     category: "LeetCode",

@@ -138,11 +138,11 @@ describe("portfolioStats single source of truth", () => {
 
   it("centralizes all seven verified profile links", () => {
     expect(PROFILE_LINKS.github).toContain("priyanshuguptacoder");
-    expect(PROFILE_LINKS.linkedin).toContain("priyanshuguptacoder");
+    expect(PROFILE_LINKS.linkedin).toContain("priyanshu-gupta-b98689376");
     expect(PROFILE_LINKS.leetcode).toContain("invisiblemanfromheart");
-    expect(PROFILE_LINKS.codeforces).toContain("invisiblemanfromheart");
-    expect(PROFILE_LINKS.codechef).toContain("invisibleman01");
-    expect(PROFILE_LINKS.atcoder).toContain("priyanshu_01");
+    expect(PROFILE_LINKS.codeforces).toContain("priyanshuguptacoder");
+    expect(PROFILE_LINKS.codechef).toContain("priyanshu9696");
+    expect(PROFILE_LINKS.atcoder).toContain("TheAlgoEdge");
     expect(PROFILE_LINKS.codolio).toContain("priyanshuguptacoder");
   });
 });
@@ -196,7 +196,8 @@ describe("Component propagation with mocked statistics and links", () => {
 
   it("propagates mock stats to About, WritingPreview, and BlogListPage", () => {
     render(<About stats={MOCK_STATS} />);
-    expect(screen.getByText("1850+ Algorithmic Problems Solved")).toBeInTheDocument();
+    expect(screen.getByText(/1850\+ problems solved/)).toBeInTheDocument();
+    expect(screen.getByText(/2025–2030/)).toBeInTheDocument();
     expect(screen.getByText(/CGPA 8\.75/)).toBeInTheDocument();
     expect(screen.getByText(/425 active coding days/)).toBeInTheDocument();
 

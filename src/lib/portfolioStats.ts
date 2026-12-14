@@ -77,18 +77,18 @@ export const PORTFOLIO_STATS = {
     topPercentage: "3.50%",
   },
   codeforces: {
-    handle: "invisiblemanfromheart",
+    handle: "priyanshuguptacoder",
     problemsSolved: 500,
     rating: 1510,
     tier: "Specialist",
   },
   codechef: {
-    handle: "invisibleman01",
+    handle: "priyanshu9696",
     rating: 1687,
     starCount: 3,
   },
   atcoder: {
-    handle: "priyanshu_01",
+    handle: "TheAlgoEdge",
     rating: 886,
     tier: "Green",
   },
@@ -109,11 +109,11 @@ export const PORTFOLIO_STATS = {
  */
 export const PROFILE_LINKS = {
   github: "https://github.com/priyanshuguptacoder",
-  linkedin: "https://www.linkedin.com/in/priyanshuguptacoder/",
+  linkedin: "https://www.linkedin.com/in/priyanshu-gupta-b98689376/",
   leetcode: "https://leetcode.com/u/invisiblemanfromheart/",
-  codeforces: "https://codeforces.com/profile/invisiblemanfromheart",
-  codechef: "https://www.codechef.com/users/invisibleman01",
-  atcoder: "https://atcoder.jp/users/priyanshu_01",
+  codeforces: "https://codeforces.com/profile/priyanshuguptacoder",
+  codechef: "https://www.codechef.com/users/priyanshu9696",
+  atcoder: "https://atcoder.jp/users/TheAlgoEdge",
   codolio: "https://codolio.com/profile/priyanshuguptacoder",
 } as const satisfies ProfileLinks;
 

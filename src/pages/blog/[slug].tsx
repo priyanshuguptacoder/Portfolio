@@ -91,13 +91,23 @@ const BlogDetailPage = () => {
     ldScript.text = JSON.stringify({
       "@context": "https://schema.org",
       "@type": "BlogPosting",
+      mainEntityOfPage: {
+        "@type": "WebPage",
+        "@id": articleUrl,
+      },
       headline: blog.title,
       description: blog.metaDescription,
       image: absoluteCover,
       datePublished: blog.date,
       dateModified: blog.updatedDate ?? blog.date,
+      keywords: blog.tags.join(", "),
       url: articleUrl,
       author: {
+        "@type": "Person",
+        name: "Priyanshu Gupta",
+        url: SITE_ORIGIN,
+      },
+      publisher: {
         "@type": "Person",
         name: "Priyanshu Gupta",
         url: SITE_ORIGIN,
@@ -106,17 +116,19 @@ const BlogDetailPage = () => {
     document.head.appendChild(ldScript);
 
     return () => {
-      document.title = "Priyanshu Gupta | Full-Stack Developer · NIT Jalandhar";
+      const homeTitle = "Priyanshu Gupta | NIT Jalandhar CSE Student & Full-Stack Developer";
+      const homeDesc =
+        "Priyanshu Gupta is a second-year CSE undergraduate at NIT Jalandhar, full-stack developer and competitive programmer with 1,600+ problems solved. LeetCode Knight and Codeforces Specialist, seeking software engineering internships.";
+      document.title = homeTitle;
       if (canonical) canonical.setAttribute("href", `${SITE_ORIGIN}/`);
-      setMeta(
-        "description",
-        "Priyanshu Gupta is a CSE undergraduate at NIT Jalandhar and full-stack web developer focused on backend development, DSA, competitive programming, and scalable web applications."
-      );
+      setMeta("description", homeDesc);
       setMeta("og:type", "website", true);
-      setMeta("og:title", "Priyanshu Gupta | Full-Stack Developer & Competitive Programmer", true);
+      setMeta("og:title", homeTitle, true);
+      setMeta("og:description", homeDesc, true);
       setMeta("og:url", `${SITE_ORIGIN}/`, true);
       setMeta("og:image", `${SITE_ORIGIN}/og-image.png`, true);
-      setMeta("twitter:title", "Priyanshu Gupta | Full-Stack Developer & Competitive Programmer");
+      setMeta("twitter:title", homeTitle);
+      setMeta("twitter:description", homeDesc);
       setMeta("twitter:image", `${SITE_ORIGIN}/og-image.png`);
       ldScript.remove();
     };

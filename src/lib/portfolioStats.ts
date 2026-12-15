@@ -79,8 +79,8 @@ export const PORTFOLIO_STATS = {
   codeforces: {
     handle: "priyanshuguptacoder",
     problemsSolved: 500,
-    rating: 1510,
-    tier: "Specialist",
+    rating: 1609,
+    tier: "Expert",
   },
   codechef: {
     handle: "priyanshu9696",

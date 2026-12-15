@@ -98,8 +98,8 @@ describe("portfolioStats single source of truth", () => {
     expect(PORTFOLIO_STATS.total.problemsSolved).toBe(1600);
     expect(PORTFOLIO_STATS.leetcode.rating).toBe(1982);
     expect(PORTFOLIO_STATS.leetcode.tier).toBe("Knight");
-    expect(PORTFOLIO_STATS.codeforces.rating).toBe(1510);
-    expect(PORTFOLIO_STATS.codeforces.tier).toBe("Specialist");
+    expect(PORTFOLIO_STATS.codeforces.rating).toBe(1609);
+    expect(PORTFOLIO_STATS.codeforces.tier).toBe("Expert");
     expect(PORTFOLIO_STATS.codechef.starCount).toBe(3);
     expect(PORTFOLIO_STATS.atcoder.rating).toBe(886);
     expect(PORTFOLIO_STATS.consistency.streak).toBe(320);
@@ -115,7 +115,7 @@ describe("portfolioStats single source of truth", () => {
     expect(formatProblemCount(PORTFOLIO_STATS.codeforces.problemsSolved)).toBe("500+");
 
     expect(formatExactRating(PORTFOLIO_STATS.leetcode.rating)).toBe("1982");
-    expect(formatExactRating(PORTFOLIO_STATS.codeforces.rating)).toBe("1510");
+    expect(formatExactRating(PORTFOLIO_STATS.codeforces.rating)).toBe("1609");
     expect(formatExactRating(PORTFOLIO_STATS.codechef.rating)).toBe("1687");
     expect(formatExactRating(PORTFOLIO_STATS.atcoder.rating)).toBe("886");
     expect(formatExactRating(PORTFOLIO_STATS.leetcode.rating)).not.toContain("+");
@@ -168,7 +168,7 @@ describe("Component propagation with mocked statistics and links", () => {
     expect(screen.getByText("Cyan")).toBeInTheDocument();
 
     expect(screen.queryByText("1982")).not.toBeInTheDocument();
-    expect(screen.queryByText("1510")).not.toBeInTheDocument();
+    expect(screen.queryByText("1609")).not.toBeInTheDocument();
   });
 
   it("propagates mock stats and profile links in Hero and Contact", () => {

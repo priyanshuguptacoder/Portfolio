@@ -118,7 +118,7 @@ const BlogDetailPage = () => {
     return () => {
       const homeTitle = "Priyanshu Gupta | NIT Jalandhar CSE Student & Full-Stack Developer";
       const homeDesc =
-        "Priyanshu Gupta is a second-year CSE undergraduate at NIT Jalandhar, full-stack developer and competitive programmer with 1,600+ problems solved. LeetCode Knight and Codeforces Specialist, seeking software engineering internships.";
+        "Priyanshu Gupta is a second-year CSE undergraduate at NIT Jalandhar, full-stack developer and competitive programmer with 1,600+ problems solved. LeetCode Knight and Codeforces Expert, seeking software engineering internships.";
       document.title = homeTitle;
       if (canonical) canonical.setAttribute("href", `${SITE_ORIGIN}/`);
       setMeta("description", homeDesc);
